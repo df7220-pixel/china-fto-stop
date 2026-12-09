@@ -1,0 +1,57 @@
+# Data interfaces and provider paradigms (China FTO)
+
+Verified provider documentation as of 2026-12-09; verify current coverage, pricing, authentication, endpoints, quotas and licensing at time of execution. The following are adapter choices, not claims that this harness has access. No paid call, signup, key provisioning, or confidential external disclosure unless authorized. Never ask for a secret in the chat if environment variables or a secure credential store are available. Never log a key. Do not bypass login, rate limits, CAPTCHA or terms.
+
+## 1. Source selection
+Technical FTO uses invention and utility model records only. Apply provider-specific verified patent-type filters, or post-filter if unsupported; describe exclusions and do not count design records toward coverage. Retain drawings as evidence of technical features. Separate visual design search is a referral, not an additional provider requirement.
+| Paradigm | Provider / access | Pricing model | Best use | Critical limitation |
+|---|---|---|---|---|
+| Manual/free authoritative portal | CNIPA 专利检索及分析系统 (PSS), 免费注册; 专利公布公告; 专利审查信息查询 | Free public browsing / search after registration; official register extract and certain services may have procedural requirements | CN publication/grant, claim PDFs, examination and invalidation records/status when accessible | Interactive website, not a free generic bulk REST API; do not scrape prohibited content or assume full text and status everywhere. Requested registration/controlled access may be needed |
+| Free public search / manual import | Google Patents (patents.google.com), Espacenet (worldwide.espacenet.com) | Free public web access; not an official CN register | Candidate discovery, citations, family, translated text | Search index/coverage/update gaps; verify CN original grant and status. Ordinary web search is lead-only |
+| Freemium public data API | EPO Open Patent Services (OPS): REST + XML, registered OAuth credentials | Up to 4 GB/week free per EPO FAQ; paid annual subscription above threshold, fair use; verify current terms | Bibliography, worldwide family/citations, available legal events, available full text/images; classification queries | OPS structured claims/descriptions do not cover CN per EPO coverage FAQ; use original CN grant records separately. EPO event is not authoritative CN status. Handle throttling and pagination |
+| Freemium metered SQL/API | Google BigQuery public data: inspect the current public patents dataset schema/catalog before using (e.g. patents-public-data.patents.publications if available) | Public dataset storage free; first 1 TB/month processed free under current BigQuery public data policy, above billed by usage; quotas/cost vary | Batch text/bibliographic queries, classification, family analysis; SQL REST API / SDK / CLI | Official schema documents US-only claims/description; CN metadata/abstract discovery only. Repository archived 2026-04-18; check current table and freshness. Snapshot, coverage/latency, schema and CN legal status limitations. Estimate bytes/dry-run, enforce maximum bytes billed; do not imply current official status |
+| Paid commercial REST/MCP | 智慧芽 Patsnap Open Platform | Annual / per-call / metered contract (current terms and entitlements vary) | Patent search/full text, legal events, family and relevant specialized fields by plan | Require enterprise key/authorized MCP and data license; verify fields and scope. Official CN confirmation for decisive status |
+| Institutional/contract API | The Lens Patent API (JSON REST; [developer docs](https://docs.api.lens.org/getting-started.html)) | Institutional subscription under 2026-06-01 terms; any research/trial needs explicit approval; not assumed free for commercial FTO | Patent/academic citations, field availability, structured query and IDs | [terms](https://about.lens.org/lens-api-terms-of-use/) and attribution; verify access and claim-language coverage, CN official checks |
+| Paid commercial REST/data | Derwent (Clarivate [developer portal](https://developer.clarivate.com/)) | API plans/subscription approval, negotiated pricing | Curated titles/abstracts and patent records, citations/organization data according to entitlement | Curated abstracts are not effective original claims; verify actual endpoints/entitlements; no invented pricing |
+| Paid commercial data | incoPat, authorized data interface or export ([official platform](https://www.incopat.com.cn/help/sysdoc/yinsi.html)) | Contract/seat/API pricing; availability and fees must be verified | Search, indexing, enrichment, specialized query languages | A seat subscription is not necessarily API rights; vendor acknowledges data interface but no public operation schema verified here. Use documented access or manual export |
+| Offline/file interface | User-exported CSV/XLSX/JSON, PDFs, search query logs, CNIPA official records, local indexed corpus | No additional API fee; source license and staleness still apply | Any harness, sensitive projects, reproducibility, review | Record export date, query, covered universe, truncation and whether legal status/as-of data is included; a shortlist is not a full corpus. No search performed beyond supplied dataset |
+
+Official documentation:
+- CNIPA free PSS access: https://www.cnipa.gov.cn/jact/front/mailpubdetail.do?sysid=12&transactId=494044 ; PSS https://pss-system.cponline.cnipa.gov.cn/conventionalSearch ; https://cponline.cnipa.gov.cn/ ; official audit/announcement https://cpquery.cponline.cnipa.gov.cn/ and http://epub.cnipa.gov.cn/ ; status lag/register extract https://www.cnipa.gov.cn/jact/front/comquestiondetail.do?comquestid=19216&sysid=12 .
+- EPO OPS docs/spec: https://www.epo.org/en/searching-for-patents/data/web-services/ops ; https://developers.epo.org/node/961 ; charging FAQ https://www.epo.org/en/service-support/faq/searching-patents/patent-information-products/access/are-there-different-0 ; conditions https://www.epo.org/en/service-support/ordering/terms-and-conditions/ops-terms-and-conditions .
+- BigQuery: https://docs.cloud.google.com/bigquery/public-data ; verify catalog, data date, schema and pricing before execution.
+- Patsnap pricing model https://www.zhihuiya.com/api ; REST guide https://open.zhihuiya.com/devportal/guides/rest-api-overview ; example search documentation (verified path; inspect schema before use) https://open.zhihuiya.com/devportal/api-reference/search/patent/query-search-patent-detail ; MCP/REST setup https://open.zhihuiya.com/devportal ; no credentials embedded. Base URL https://connect.zhihuiya.com. Do not assume that D009's one-offset detail and 20-list output is a complete export; use available search/pagination endpoints with their documented parameters. Avoid premature family collapse for FTO.
+
+See [free-data-stack.md](free-data-stack.md) for actual no-Patsnap workflows, guarded OPS helper, BigQuery sample, free local search and selective evidence retrieval.
+
+Default free-first: CNIPA + authorized complementary dataset/public patent index, both original records and independent search strategies as appropriate. If they cannot support claims/filters/full review, present an honest coverage gap; propose specific paid or official query that can resolve it, obtain approval if necessary. Do not require multiple paid vendors for equivalent underlying data; independence means substantially different discovery pathways, not two interfaces to identical results.
+
+For specific authorized Patsnap tools, exact P002/P008/P081/AI30/D201 routes and compact output helper, see patsnap-adapter.md. Live tests require explicit authorization and credentials; vendor caps and commercial coverage do not imply exhaustive FTO.
+
+## 2. Abstract adapter contract
+For the Lens, documented endpoint POST https://api.lens.org/patent/search and GET by Lens ID; authenticate only with authorized token and verify current request schema, filters and license. Use EPO OPS XML field extraction / family & legal event endpoints as a free-limited fallback; records are not CNIPA authoritative. Derwent and incoPat remain integration targets, not preimplemented connectors. (not actual vendor endpoint names)
+Any implementation via MCP, REST, SQL, browser, CSV import, local search or human can map the following capabilities. Discover and disclose capability status `available / unsupported / authentication_required / rate_limited / unavailable / not_tested`. Never call unverified operation names.
+
+- `search(query, filters, cursor, batch_size)` → normalized candidates, actual query, hit count (if known), cursor, truncation, index fields searched, update date, diagnostics.
+- `get_document(publication_id, version)` → title, abstract, original text, numbered claims with dependencies, drawings, description anchors, language, original document URL/hash and date.
+- `get_family(application_id)` → CN related applications/grants, divisionals (where known), PCT entry, priority links, source and limitations.
+- `get_status(cn_application_id, as_of)` → grant/status events, validity period basis, fees, invalidity/termination/reinstatement, restoration uncertainty, verification type and date.
+- `get_file_history(cn_application_id)` → original, amendments, examiner notices, responses, grants, invalidity decisions, post-decision text, appeals where accessible; identity/URL/source.
+- `get_decisions(cn_application_id, issue)` → identified official decisions and judicial judgments with date, text, operative holding and source.
+
+Minimum normalized candidate record:
+```json
+{
+  "cn_application_id": null, "publication_id": null, "grant_id": null, "kind": null,
+  "title": "", "applicant_or_owner": null, "filing_date": null, "priority_date": null,
+  "publication_date": null, "grant_date": null, "family_ids": [],
+  "status": {"value":"UNKNOWN","as_of":null,"events":[],"authority":"unverified"},
+  "claim_version": {"id":null,"date":null,"source":null,"verified":false},
+  "claims": [{"number":1,"depends_on":[],"text_original":"","source_anchor":null}],
+  "document_refs": [], "retrieval": {"provider":"","query_id":"","retrieved_at":null,"url":null,"coverage_note":null}
+}
+```
+Identifiers are not interchangeable; preserve originals and exact number/kind code, plus canonical CN application ID. Do not fabricate fields: use null with missing reason. Keep original Chinese for infringement; translations support discovery only. Preserve source provenance for each claim/status datum; conflicts trigger official verification and cannot be resolved by majority vote.
+
+## 3. Execution/cost/privacy guardrails
+Before a call report provider, authorization, purpose, estimated quota/cost when known, requested fields, and data minimized to needed technical hypotheses. Use provider secrets from authorized secure config (no printing or source files). Redact clients/product names from queries where possible. Cache authorized responses within project limits, dedup repeated requests, check pagination, count cap, timeout, return-code and empty-result vs service failure. If API fails, mark it; do not count failed query as quiet round. If access constrained, request user export with exact fields/query and process offline; record scope. Never download nonpublic customer data to another platform without authorization. For reproducibility capture query expressions, modes, filters, source coverage and retrieval timestamp; do not store commercial data beyond licensing terms.

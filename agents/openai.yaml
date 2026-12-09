@@ -1,0 +1,13 @@
+interface:
+  display_name: 中国技术专利FTO · When to Stop
+  short_description: 中国发明及实用新型专利FTO：证据覆盖、动态追问及停止条件
+  default_prompt: 使用 $china-fto-stop 对当前产品执行中国大陆发明、实用新型专利FTO，按门控机制审查并记录停止理由。
+  icon_small: assets/icon.svg
+  icon_large: assets/icon.svg
+policy:
+  products:
+  - chatgpt
+  - codex
+  - api
+  - atlas
+  allow_implicit_invocation: true

@@ -1,0 +1,18 @@
+# China FTO · When to Stop
+
+An interactive, evidence-gated freedom-to-operate workflow for mainland China invention and utility model patents. Design patents are expressly out of scope.
+
+Read [the Chinese README](README.md), [SKILL.md](SKILL.md), and the linked references. Load the entire directory in a compatible Agent Skills host, or instruct a file-capable agent to read the skill and references. No specific host or commercial data subscription is mandatory.
+
+The workflow distinguishes scope-limited closure, blocking claims, insufficient evidence, targeted clarification, and continuing search. It models technical features and their relationships, combines independent discovery strategies, retrieves exact original Chinese grant claims, tracks provenance and status, and asks technical questions during search. Similarity scores are candidate-prioritization signals only.
+
+See [free data stack](references/free-data-stack.md), [legal framework](references/china-law.md), [model capability requirements](references/model-capabilities.md), [interaction examples](references/scenario-examples.md), and [stop protocol](references/stop-protocol.md).
+
+Run offline tests from the repository root:
+```bash
+python scripts/test_regression.py
+python scripts/test_free_stack.py
+```
+36 synthetic/structural tests; no live API credential tests or commercial recall equivalence claim. No real patent corpus or keys included. This is a research and decision-support workflow, not a legal opinion or guarantee of non-infringement. Provider licenses, fees, data currency, and confidentiality must be independently checked.
+
+Original project code and documentation are licensed under the [MIT License](LICENSE). Third-party data, documents, APIs and models remain subject to their own applicable terms.

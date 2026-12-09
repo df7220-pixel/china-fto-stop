@@ -1,0 +1,5 @@
+{"publication_id":"SYNTH-CN-U1","country":"CN","patent_type":"utility_model","title":"阀门连杆","abstract":"压力触发连杆联动","ipc":["F16K"],"family_id":"FICT-1","source":"synthetic","source_ref":"fixture/U1","version":"fictional","claims":[{"number":"1","text":"一种阀门，包括压力检测部与连杆，检测部驱动连杆移动。","locator":"fixture/U1#claim1"}]}
+{"publication_id":"SYNTH-CN-B1","country":"CN","patent_type":"invention","title":"阀门开关","abstract":"连杆与阀芯联动","ipc":["F16K"],"family_id":"FICT-1","source":"synthetic","source_ref":"fixture/B1","version":"fictional"}
+{"publication_id":"SYNTH-CN-B2","country":"CN","patent_type":"invention","title":"电机","abstract":"转子绕组","ipc":["H02K"],"source":"synthetic","source_ref":"fixture/B2"}
+{"publication_id":"SYNTH-CN-D1","country":"CN","patent_type":"design","title":"阀门连杆"}
+{"publication_id":"SYNTH-CN-UNKNOWN","country":"CN","patent_type":"unknown","title":"阀门"}
