@@ -24,6 +24,10 @@ jobs:
         run: python scripts/quality.py retrieve
       - name: Check known-item ranks
         run: python scripts/quality.py score
+      - name: Rank fixed variants before reading labels
+        run: python scripts/experiment.py rank
+      - name: Evaluate permutations and paired budgets
+        run: python scripts/experiment.py evaluate
       - name: Report
         if: always()
         run: |
