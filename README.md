@@ -6,6 +6,25 @@ English: [Overview](README.en.md) · [Skill instructions](SKILL.md)
 
 FTO（Freedom to Operate，自由实施分析）的关键不只是找到多少专利，而是知道何时有足够证据停止、何时必须追问、何时应当继续检索。本项目提供一套数据源无关、证据驱动、可调整的工作流程；不是专利数据库，也不保证绝对不侵权。
 
+## FTO Studio 2.2 · 人工复核
+
+[下载离线 HTML](https://raw.githubusercontent.com/df7220-pixel/china-fto-stop/main/assets/FTO-Studio.html)（另存为 HTML） · [10 张实机图解](references/studio-guide.md) · [项目结构检查](scripts/check_review.py)
+
+![逐特征比对与专利原文联动](references/images/studio-2.png)
+
+**先试一个问题**：如果拆解证据 E1 用错了样机，哪些判断要重做？打开内置示例，选 E1 → 变更影响。可以看到 7 个受影响节点，以及它们与 E1 的关系。再点「补证」记录异议，独立权8保留原状态。
+
+![E1 的变更影响预览](references/images/studio-4.png)
+
+| 审阅任务 | 工具 |
+|---|---|
+| 逐项核对专利 | Claim Chart、全文精确匹配、PDF 页码绑定、分项编辑 |
+| 找到待处理项 | 缺口清单、变更影响、下一项可审 |
+| 团队交接 | 复核历史、项目 JSON、筛选后 CSV、打印及 Markdown 摘要 |
+| 导入前检查 | Python 3.9+ 可运行 `python scripts/check_review.py review.json`，检查引用、循环及复核顺序 |
+
+![审阅工具栏](references/images/studio-8.png)
+
 ## 核心功能
 
 - 技术特征及协同关系建模；保留必要的组合、子系统和独立部件检索路径。
@@ -91,7 +110,7 @@ python scripts/epo_ops.py search --query "pn=CN AND ti=valve"
 - [SKILL.md](SKILL.md)：主流程、权限及停止判断
 - [references/](references/)：中国法律、案例触发器、研究方法、接口、输出和测试示例
 - [scripts/](scripts/)：免费及可选商业适配器、本地重排序、停止门槛结构检查
-- [assets/](assets/)：纯虚构记录及 SQL 模板
+- [assets/](assets/)：离线工作台、虚构记录及 SQL 模板
 
 ## 测试与局限
 

@@ -16,3 +16,9 @@ python scripts/test_free_stack.py
 36 synthetic/structural tests; no live API credential tests or commercial recall equivalence claim. No real patent corpus or keys included. This is a research and decision-support workflow, not a legal opinion or guarantee of non-infringement. Provider licenses, fees, data currency, and confidentiality must be independently checked.
 
 Original project code and documentation are licensed under the [MIT License](LICENSE). Third-party data, documents, APIs and models remain subject to their own applicable terms.
+
+## Offline review studio 2.2
+
+[Download the HTML file](assets/FTO-Studio.html) and open it locally. The Chinese UI includes a fictional demo, claim-level filtering, a PDF and text reader, impact paths, review history and filtered CSV export. See the [illustrated walkthrough](references/studio-guide.md). Ask the agent for review.json per SKILL.md §8. Optionally run `python scripts/check_review.py review.json` with Python 3.9+. Save submitted reviews as JSON before closing. PDFs and pasted text are not embedded. Review status does not override search gates.
+
+![Claim chart with patent text](references/images/studio-2.png)
