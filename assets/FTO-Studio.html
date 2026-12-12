@@ -1,0 +1,139 @@
+<!doctype html><html lang=zh><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>知衡 · FTO 审阅工作台</title>
+<style>
+*{box-sizing:border-box}body{font:15px/1.7 system-ui;background:#f4f5f1;color:#183837;margin:auto;max-width:1400px;padding:2%}header,aside,section{padding:22px;border-radius:14px;background:white}header{background:#103936;color:white;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}h1,h2,h3,p{margin:4px 0 12px}h1{font-size:23px}small{color:#597571;letter-spacing:1px}header small{color:#a4d4c6}button,select,input,textarea{color:#163c39;background:white;border:1px solid #cddbd6;border-radius:7px;padding:9px;font:inherit;margin:3px;max-width:100%}button{cursor:pointer}button:hover,.active{border-color:#108677;background:#e3f5ee}main{display:grid;grid-template-columns:26% 1fr 28%;gap:12px;margin:14px 0}aside,section{min-width:0;overflow-wrap:anywhere}nav button,input,textarea{width:100%;text-align:left;margin:4px 0}b{color:#a44b23}.ok{color:#167960}article{border-left:3px solid #b7d6ca;padding-left:14px;margin:16px 0;white-space:pre-wrap}summary{cursor:pointer}#bar{background:#e6ebe3;padding:12px;border-radius:9px;margin-top:12px}#apply{background:#116657;color:white}#err{color:#a22}pre{white-space:pre-wrap} @media(max-width:920px){main{display:block}aside,section{margin-top:10px}}@media print{header button,nav,textarea,input,select,#apply,details{display:none}main{display:block}}
+#cc{position:sticky;top:0;z-index:3;padding:10px 14px;margin-top:10px;box-shadow:0 4px 14px #143d3420}#cc summary{font-weight:650}#grid{overflow:auto;max-height:32vh}table{width:100%;border-collapse:separate;border-spacing:0;font-size:14px;text-align:left;min-width:900px}th,td{padding:8px;vertical-align:top;border-bottom:1px solid #dae5e0;white-space:pre-wrap;overflow-wrap:anywhere;max-width:260px}th{position:sticky;top:0;background:#184842;color:white}tr{cursor:pointer}tr:hover,tr.sel{background:#def2e9}.sel td:first-child{box-shadow:inset 4px 0 #168368}#cc:fullscreen{background:white;overflow:auto}#cc:fullscreen #grid{max-height:80vh}dialog{max-width:min(92vw,740px);border:0;border-radius:15px;color:inherit}dialog::backdrop{background:#123c3b66}#inputs{display:grid;grid-template-columns:1fr 1fr;gap:12px}#cc button,#cc select{padding:5px;font-size:14px}@media(max-width:900px),(max-height:650px){#cc{position:static}#inputs{display:block}}@media print{body.chartonly>*:not(#cc),#cc .tools{display:none!important}#cc{display:block;position:static}#grid{max-height:none;overflow:visible}table{min-width:0;font-size:10pt}tr{break-inside:avoid}th{position:static;color:black} @page{size:A4 landscape;margin:10mm}}#pair{display:flex;gap:8px}#grid{flex:1;min-width:0}#reader{width:44%;border-left:2px solid #cee2db;padding-left:8px}#reader iframe,#raw{width:100%;height:32vh;border:1px solid #d4e2dd;margin:0}#reader input{width:65px;padding:4px}#reader #find{width:130px}#cc:fullscreen #reader iframe,#cc:fullscreen #raw{height:72vh}#pair:has(#reader:not([hidden])) #grid{max-height:43vh}#cc:fullscreen #pair #grid{max-height:80vh}#reader small{display:block;overflow-wrap:anywhere}#grid th:first-child,#grid td:first-child{position:sticky;left:0;background:#e4f1ec;color:#17473e;z-index:1}#grid th:first-child{z-index:2}@media(max-width:900px){#pair{display:block}#reader{width:100%}}@media print{#reader{display:none}#pair{display:block}#pair #grid{max-height:none!important}}@media(max-height:860px){#cc:has(#reader:not([hidden])){position:static}}@media print{#pair:has(#reader:not([hidden])) #grid{max-height:none!important}#cc summary{display:block}}</style>
+<header><div><small>FTO　 /　 REVIEW STUDIO　　 02</small><h1 id="name"></h1>中国大陆 · 发明及实用新型　/　外观设计未评估</div><div><button onclick="$('file').click()">导入项目</button><input hidden id="file" type=file accept=".json"><button onclick="download()">保存项目</button><button onclick="download(true)">导出审阅报告</button></div></header>
+<div id="bar"></div><div id="err" role=alert></div>
+<details id="cc" open><summary>Claim Chart　/　权利要求对照表　<small id="count"></small></summary>
+<div class="tools"><select id="group" aria-label="权利要求"></select><label><input id="todo" type=checkbox style="width:auto">隐藏已认可</label> <button onclick="editRow()">编辑当前项对照</button><button onclick="toggleReader()">专利原文 / 收起</button><button onclick="full()">全屏 / 返回</button><button onclick="printChart()">打印对照表</button><small>点击行联动下方复核 · 空白项不代表不覆盖</small></div><div id="pair"><div id="grid"></div><div id="reader" hidden>
+<button onclick="$('pdf').click()">打开 PDF</button><input type=file id="pdf" accept=".pdf,application/pdf" hidden>
+<button onclick="switchMode()">全文 / PDF</button><span id="pages">第<input type=number min=1 id="page" value=1>页<button onclick="jump()">定位</button><button onclick="pin()">绑定此行</button></span>
+<span id="search" hidden><input id="find" placeholder="搜索原文"><button onclick="seek()">找下一处</button></span>
+<small id="info"></small><iframe title="本地专利 PDF" id="frame"></iframe><textarea hidden id="raw" placeholder="粘贴该专利全文，仅本次打开有效"></textarea></div></div></details>
+<dialog id="dlg"><h2 id="dt"></h2><div id="inputs"></div><input id="author" placeholder="审阅人"><input id="why" placeholder="修改理由"><b id="warn"></b><button onclick="commitRow()">保存并触发重审</button><button onclick="$('dlg').close()">取消</button></dialog><main><aside><small>01　审阅队列</small><input id="filter" placeholder="搜索编号、内容、类型"><label><input type=checkbox id="pending" style="width:auto"> 仅看待处理</label><nav id="list"></nav></aside>
+<section><small id="kind"></small><h2 id="title"></h2><div id="detail"></div><h3>判断依赖</h3><div id="graph"></div></section>
+<aside><small>03　人工复核</small><h3 id="state"></h3><input id="who" placeholder="审阅人"><select id="act"><option>认可</option><option>驳回</option><option>补证</option><option>重检</option><option>修改</option></select><textarea id="note" rows=4 placeholder="必填 · 依据、异议或补查要求"></textarea><textarea id="edit" hidden rows=4 placeholder="修订后的判断"></textarea><button id="apply">记录并更新影响范围</button><p id="feedback"></p><h3>本项历史</h3><div id="log"></div></aside></main>
+<details><summary>使用说明与项目数据格式</summary><p>离线运行。刷新或关闭前保存 JSON，重新导入即可继续。导出报告为 Markdown。审阅人自填，历史可编辑，无电子签名。文件包含全部项目资料，请按保密要求保管。</p>
+<p>点击“专利原文”打开本地 PDF，填写文件实际页序并绑定。依赖浏览器内置 PDF 阅读器；重新打开项目需重新选择同名文件，注意自行核对版本。JSON 仅保存文件名和页码，不含 PDF 或粘贴的全文。全文模式按特征原文精确匹配，扫描件需先 OCR。全屏模式可并排阅读，退出全屏后填写意见。一项技术特征对应一个比对节点。点选左侧节点，通过“编辑当前项对照”添加或修订行。节点可带 chart 数组，按表头从专利到等同共六个字符串。表内证据编号为定位文本，依赖关系由 deps 单独维护。编辑表格不自动改写原判断。打印只含筛选后的行。建议先保存示例作为模板。导入对象包含 project（名称及版本）、nodes（节点数组）、history（新项目用空数组）。节点必填 id、type、title、text、deps（直接依据编号数组）。可填 source（证据定位或规则出处）、against（反方）、assumption（假设）、reopen（重启条件）。编号使用英文字母、数字、短横线或下划线。按产品事实、技术关系、检索、权项、争议、停止条件建节点，引用原台账的证据及检索编号。每个决定性前提均应单独建节点。</p>
+<p>认可前须先认可直接依据。修改后须重新认可，任何新异议或修改均使全部下游进入重审。仅追踪已声明的依赖。外部变更请通过“修改”录入，外部手改 JSON 时清空 history 另存新版本。工具只检查复核流程，不核实证据、检索覆盖或法律结论。原停止协议仍需单独执行。</p></details>
+<script>
+const $=id=>document.getElementById(id), esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
+let data={project:'折叠支架 A · 虚构演示',history:[],nodes:[
+['E1','产品事实','拆解记录','仅见摩擦片、轴套和压紧螺母，未见销孔机构。',[],'样机 A / 拆解表 §3（虚构）'],
+['L3','权项解释','P1 权1 · 限定 L3','“弹性销插入定位孔以锁定支臂”。暂按销入孔形成机械阻挡理解。',[],'模拟文本 P1 / 权1'],
+['T1','技术关系','定位力如何产生','压紧螺母施加轴向压力，摩擦片阻碍转动。',['E1'],'样机 A / 试验记录 §2（虚构）'],
+['B1','权项比对','权1 · 底座','待核对样机底座。',[]],
+['B2','权项比对','权1 · 铰接关系','需确认支臂与底座的连接。',['E1']],
+['C1','权项比对','字面覆盖','按当前解释，摩擦结构缺少销入孔关系。',['L3','T1']],
+['A1','争议','分档与连续调节是否等同','两者作用方式不同。尚需核对说明书对分档效果的记载及替换难度。',['C1'],'待查说明书及相关技术资料','均能保持支臂角度，可能属于常规替换。','分档定位具有实质意义。','发现替换证据或权项解释改变。'],
+['Q1','检索','检索分支 · 定位机构','模拟关键词检索 12/12，发现 P1。尚缺独立静默轮次和覆盖审计。',['T1'],'模拟检索台账 Q1 / 支架 AND 锁定'],
+['C8','权项比对','P1 独立权8','尚未调取全文，需独立比对。',[]],
+['S1','停止条件','权1能否局部停比','等同尚有争议，继续核查。该项不适用于独立权8。',['A1']],
+['S2','停止条件','项目能否停止','继续审查。权8、等同及检索覆盖仍有缺口。',['S1','Q1','C8'],'原停止协议 / 项目范围','','','产品改版、权项变更或新候选出现。']
+].map(([id,type,title,text,deps,source='',against='',assumption='',reopen='' ])=>({id,type,title,text,deps,source,against,assumption,reopen}))}
+const labels=['专利 / 权项 / 版本','特征原文','产品对应结构','证据及页码','字面覆盖','等同判断']
+const examples={
+B1:['P1 · 权1 · 演示','底座','样机支承座','待补装配图','待核','待核'],
+B2:['P1 · 权1 · 演示','与底座铰接的支臂','支臂绕轴转动','E1，待补剖视图','待核','待核'],
+C1:['P1 · 权1 · 演示','弹性销插入定位孔以锁定支臂','摩擦片靠轴向压力保持角度','E1 拆解表 §3、T1 试验 §2','初步不满足','待核 A1，分档与连续调节效果有争议'],
+C8:['P1 · 权8 · 演示','待调取全文','','','待核','待核']}
+for(let n of data.nodes)if(examples[n.id])n.chart=examples[n.id]
+const rowOf=n=>n.chart||['未分组','','',n.source||'','','']
+let pdfURL='',pdfName='',textMode=false
+function resetReader(){if(pdfURL)URL.revokeObjectURL(pdfURL);pdfURL=pdfName='';$('frame').src='about:blank';$('raw').value='';$('find').value='';$('reader').hidden=true}
+function toggleReader(){$('reader').hidden=!$('reader').hidden;syncReader()}
+function switchMode(mode=!textMode){textMode=mode;$('pages').hidden=$('frame').hidden=mode;$('search').hidden=$('raw').hidden=!mode;syncReader()}
+function jump(){
+let pg=Number($('page').value)
+if(!pdfURL||!Number.isSafeInteger(pg)||pg<1)return $('info').textContent='请打开本地 PDF 并填写有效页码'
+$('frame').src=pdfURL+'#page='+pg+'&zoom=page-width'
+$('info').textContent=id+' · '+pdfName+' · 请求第 '+pg+' 页，请核对阅读器实际页码'}
+function pin(){
+if(!map.get(id).chart)return $('info').textContent='请先选择已建对照行'
+jump();let pg=Number($('page').value)
+if(pdfURL&&Number.isSafeInteger(pg)&&pg>0){map.get(id).anchor={file:pdfName,page:pg};dirty=true;$('info').textContent=id+' 已绑定 '+pdfName+' 第 '+pg+' 页，保存项目后保留。'}}
+$('pdf').onchange=e=>{let f=e.target.files[0];if(!f)return;if(pdfURL)URL.revokeObjectURL(pdfURL);pdfURL=URL.createObjectURL(f);pdfName=f.name;e.target.value='';$('page').value=1;switchMode(false);if(!map.get(id).anchor)jump()}
+function seek(start){let a=$('raw'),q=$('find').value;if(!q)return
+let pos=a.value.indexOf(q,start??a.selectionEnd);if(pos<0)pos=a.value.indexOf(q)
+if(pos<0){a.setSelectionRange(0,0);$('info').textContent=id+' · 未找到完全匹配的文字，请缩短关键词';return}
+a.focus();a.setSelectionRange(pos,pos+q.length);let mirror=document.createElement('div');mirror.style.cssText='position:absolute;visibility:hidden;white-space:pre-wrap;overflow-wrap:break-word;width:'+a.clientWidth+'px;padding:9px;font:'+getComputedStyle(a).font;mirror.textContent=a.value.slice(0,pos)+'x';document.body.append(mirror);a.scrollTop=Math.max(0,mirror.offsetHeight-70);mirror.remove();$('info').textContent=id+' · 已选中原文，全文仅保留在当前页面'}
+function syncReader(){
+if($('reader').hidden)return
+let n=map.get(id),a=n.anchor
+if(textMode){$('find').value=n.chart?.[1]||'';if($('raw').value&&$('find').value)seek(0);else $('info').textContent='请粘贴当前专利全文，切换专利时需替换。';return}
+if(a&&pdfURL&&a.file===pdfName){$('page').value=a.page;jump()}
+else {if(a&&a.file!==pdfName)$('frame').src='about:blank';else if(pdfURL&&$('frame').src==='about:blank')jump();$('info').textContent=id+' · '+(a?'请打开 '+a.file+' 第 '+a.page+' 页':(pdfName||'打开本地专利 PDF')+' · 本行未绑定，输入 PDF 文件页码后绑定')}}
+function chart(){
+let rows=data.nodes.filter(n=>n.chart||n.type==='权项比对'),g=$('group'),last=g.value
+g.innerHTML='<option value="">全部权项</option>'+[...new Set(rows.map(n=>rowOf(n)[0]))].map(v=>'<option>'+esc(v)+'</option>').join('')
+if([...g.options].some(o=>o.value===last))g.value=last
+rows=rows.filter(n=>(!g.value||rowOf(n)[0]===g.value)&&(!$('todo').checked||status.get(n.id)!=='认可'))
+$('count').textContent=rows.length+' 行 · 当前 '+id+' · '+data.project
+$('grid').innerHTML='<table><thead><tr>'+['编号',...labels,'复核 / 最近意见'].map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+rows.map(n=>{
+let k=n.id,r=data.history.filter(x=>x.id===k).at(-1)
+return '<tr tabindex="0" data-key="'+k+'" class="'+(k===id?'sel':'')+'"><td>'+k+'</td>'+rowOf(n).map(v=>'<td>'+esc(v||'待补')+'</td>').join('')+'<td>'+badge(k)+(r?'<br>'+esc(r.who+' · '+r.note):'')+'</td></tr>'}).join('')+'</tbody></table>'
+for(let tr of $('grid').querySelectorAll('tbody tr')){tr.onclick=()=>go(tr.dataset.key);tr.onkeydown=e=>{if(e.key==='Enter')tr.click()}}
+}
+$('group').onchange=$('todo').onchange=chart
+function editRow(){
+$('dt').textContent=id+' · '+map.get(id).title
+$('inputs').innerHTML=labels.map((l,i)=>'<label>'+l+'<textarea rows=3>'+esc(rowOf(map.get(id))[i])+'</textarea></label>').join('')
+$('author').value=$('who').value;$('why').value=$('warn').textContent='';$('dlg').showModal()}
+function commitRow(){
+let a=[...$('inputs').querySelectorAll('textarea')].map(el=>el.value.trim()),who=$('author').value.trim(),note=$('why').value.trim()
+if(!a[0]||!a[1]||!who||!note){$('warn').textContent='请填写权项、原文、审阅人及理由';return}
+let n=map.get(id)
+if(JSON.stringify(n.chart)===JSON.stringify(a))return $('warn').textContent='未修改'
+data.history.push({id,who,note,action:'修改',time:new Date().toISOString(),before:JSON.stringify(n.chart||[]),after:JSON.stringify(a)})
+n.chart=a;index(data);dirty=true;$('dlg').close();$('who').value=who;draw();$('feedback').textContent='对照已更新，请核对下方原判断及依赖，保存项目。'}
+function full(){if(document.fullscreenElement)document.exitFullscreen();else $('cc').requestFullscreen()}
+function printChart(){document.body.classList.add('chartonly');window.print();document.body.classList.remove('chartonly')}
+let id='A1',map,status,children,dirty=false
+const actions=['认可','驳回','补证','重检','修改'],valid=s=>typeof s==='string'&&s.trim()
+function descendants(k,ch=children){let set=new Set(ch.get(k));for(let x of set)for(let y of ch.get(x))set.add(y);return [...set]}
+function index(d){
+if(!valid(d.project)||!Array.isArray(d.nodes)||!d.nodes.length||!Array.isArray(d.history))throw Error('项目格式错误')
+let m=new Map(),s=new Map(),ch=new Map()
+for(let n of d.nodes){
+if(![n.id,n.type,n.title,n.text].every(valid)||!/^[\w-]+$/.test(n.id)||m.has(n.id)||!Array.isArray(n.deps)||new Set(n.deps).size!==n.deps.length)throw Error('字段缺失、编号无效或重复')
+if(n.anchor&&(!valid(n.anchor.file)||!Number.isSafeInteger(n.anchor.page)||n.anchor.page<1))throw Error('页码绑定无效');if(n.chart!==undefined&&(!Array.isArray(n.chart)||n.chart.length!==6||!n.chart.every(x=>typeof x==='string')))throw Error('对照行格式错误')
+m.set(n.id,n);s.set(n.id,'待审');ch.set(n.id,[])}
+for(let n of d.nodes)for(let p of n.deps){if(!m.has(p))throw Error('缺少依据 '+p);ch.get(p).push(n.id)}
+let done=new Set(),queue=d.nodes.filter(n=>!n.deps.length).map(n=>n.id)
+for(let x of queue){done.add(x);for(let y of ch.get(x))if(m.get(y).deps.every(z=>done.has(z)))queue.push(y)}
+if(done.size!==m.size)throw Error('存在循环依赖')
+for(let r of d.history){
+if(!m.has(r.id)||!actions.includes(r.action)||![r.who,r.note,r.time].every(valid))throw Error('历史不完整')
+if(r.action==='认可'){if(m.get(r.id).deps.some(k=>s.get(k)!=='认可'))throw Error('请先认可全部直接依据')}
+else for(let x of descendants(r.id,ch))s.set(x,'重审')
+s.set(r.id,r.action==='修改'?'待审':r.action)}
+map=m;status=s;children=ch}
+const badge=k=>'<b class="'+(status.get(k)==='认可'?'ok':'')+'">'+status.get(k)+'</b>'
+const link=k=>'<button onclick="go(\''+k+'\')">'+esc(k+' '+map.get(k).title)+' · '+badge(k)+'</button>'
+function go(k){id=k;syncReader();$('note').value='';$('feedback').textContent='';draw()}
+function list(){ $('list').innerHTML=data.nodes.filter(n=>(!$('pending').checked||status.get(n.id)!=='认可')&&JSON.stringify(n).toLowerCase().includes($('filter').value.toLowerCase())).map(n=>link(n.id).replace('<button ',n.id===id?'<button class=active ':'<button ')).join('')||'无匹配项'}
+const fields={text:'当前记录',source:'证据定位 / 规则出处',against:'最强反方意见',assumption:'关键假设',reopen:'重新审查条件'}
+function draw(){
+let n=map.get(id),down=descendants(id),left=[...status.values()].filter(x=>x!=='认可').length
+$('name').textContent=data.project;$('bar').textContent='共 '+map.size+' 项　 /　 待处理 '+left+' 项　 /　 '+(left?'复核未完成':'复核已完成，仍须核对原停止协议')+'　 ·　 人工认可仅确认记录，不代表低风险'
+list();chart();$('kind').textContent='02　'+id+' / '+n.type;$('title').textContent=n.title;$('state').textContent=id+' · '+status.get(id)
+$('detail').innerHTML=Object.entries(fields).map(([k,v])=>'<article><small>'+v+'</small><div>'+esc(n[k]||'未记录')+'</div></article>').join('')
+$('graph').innerHTML='直接依据<br>'+ (n.deps.map(link).join('')||'基础节点')+'<p>↓　'+esc(id)+'　↓</p>下游影响 · '+down.length+' 项<br>'+down.map(link).join('')
+$('edit').value=n.text;$('log').innerHTML=data.history.filter(x=>x.id===id).reverse().map(r=>'<article>'+esc(r.who+' · '+r.action+'\n'+r.time+'\n'+r.note+(r.before?'\n原文：'+r.before+'\n修订：'+r.after:''))+'</article>').join('')||'暂无记录'}
+$('act').onchange=()=>{$('edit').hidden=$('act').value!=='修改'}
+$('filter').oninput=$('pending').onchange=list
+$('apply').onclick=()=>{
+let r={id,action:$('act').value,who:$('who').value.trim(),time:new Date().toISOString(),note:$('note').value.trim()}
+try{if(!r.who||!r.note)throw Error('请填写审阅人和理由')
+let next=structuredClone(data),n=next.nodes.find(n=>n.id===id)
+if(r.action==='修改'){r.before=n.text;r.after=$('edit').value.trim();if(!r.after||r.before===r.after)throw Error('请填写修改内容');n.text=r.after}
+next.history.push(r);index(next);data=next;dirty=true;$('note').value='';draw();$('feedback').textContent='已记录。'+(r.action==='认可'?'':'下游重审 '+descendants(id).length+' 项。')+'请保存项目。'
+}catch(e){$('feedback').textContent=e.message}}
+function download(report=false){
+let content=report?['# '+data.project,'内部复核记录，非风险结论。中国大陆发明与实用新型，未评估外观设计。',...data.nodes.map(n=>['## '+n.id+' '+n.title+' / '+status.get(n.id),'依据 '+n.deps.join(', '),...(n.chart?labels.map((l,i)=>l+'　'+n.chart[i]):[]),...Object.entries(fields).map(([k,v])=>v+'　'+(n[k]||'未记录'))].join('\n\n')),'## 审阅历史',...data.history.map(r=>JSON.stringify(r))].join('\n\n'):JSON.stringify(data,null,2)
+let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([content],{type:'text/plain;charset=utf-8'}));a.download='FTO-'+Date.now()+(report?'.md':'.json');a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);if(!report)dirty=false}
+$('file').onchange=async e=>{try{let f=e.target.files[0];if(!f||dirty&&!confirm('尚未保存，继续导入会替换当前记录。'))return;let d=JSON.parse((await f.text()).replace(/^\uFEFF/,''));index(d);resetReader();data=d;dirty=false;$('filter').value='';$('pending').checked=false;$('err').textContent='';go(d.nodes[0].id)}catch(e){$('err').textContent='导入失败 · '+e.message}finally{$('file').value=''}}
+onbeforeunload=e=>{if(dirty){e.preventDefault();e.returnValue=''}}
+index(data);draw()
+</script></html>
+
