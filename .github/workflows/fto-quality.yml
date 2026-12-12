@@ -48,6 +48,8 @@ jobs:
           python scripts/threshold_probe.py
       - name: Adaptive evidence and error detection
         run: python scripts/test_active.py
+      - name: Independent premise checks
+        run: python scripts/test_premise.py
       - name: Report
         if: always()
         run: |
