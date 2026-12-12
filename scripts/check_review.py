@@ -62,6 +62,51 @@ def check(doc):
             for k in order:
                 if not approved.issuperset(graph[k]):
                     approved.discard(k)
+    # Delivery checks are prompts, not substitutes for the stop protocol.
+    stops = {n["id"] for n in nodes if n["type"] == "停止条件"}
+    covered = set(stops)
+    for k in reversed(order):
+        if k in covered:
+            covered.update(graph[k])
+    if not stops:
+        warnings.append("未登记停止节点，请确认项目范围")
+    excluded = set()
+    for n in nodes:
+        key = n["id"]
+        if n.get("chart") or n["type"] in ("排除候选", "权项比对", "争议"):
+            if key not in covered:
+                warnings.append(f"{key} 未连到任何停止节点，核查是否遗漏依赖或超出范围")
+        if n["type"] == "排除候选":
+            title = n["title"].strip().casefold()
+            if title in excluded:
+                warnings.append(f"{key} 排除对象标题重复，检查是否重复抽样")
+            excluded.add(title)
+        if "argument" in n:
+            a = n["argument"]
+            require(isinstance(a, dict) and all(filled(a.get(f)) for f in
+                    ("pro", "cite", "con", "flip", "outcome", "who")), f"{key} 反方论证不完整")
+            if a["outcome"] != "异议未获支持":
+                warnings.append(f"{key} 存在待处理异议，请核对下游结论")
+    votes = doc.get("votes", [])
+    require(isinstance(votes, list), "votes 必须为数组")
+    reviewers = set()
+    stages = {}
+    for v in votes:
+        require(isinstance(v, dict) and filled(v.get("id")) and v["id"] in graph
+                and v.get("stage") in ("初审", "复核") and v.get("vote") in ("同意", "退回")
+                and all(filled(v.get(x)) for x in ("who", "note", "time", "hash")), "签核字段无效")
+        key = v["id"]
+        person = (key, v["who"].strip().casefold())
+        require(person not in reviewers, f"{key} 同名重复签核，请核实身份和分工")
+        reviewers.add(person)
+        stages.setdefault(key, set()).add(v["stage"])
+        if v["vote"] == "退回":
+            warnings.append(f"{key} 存在退回意见")
+    for k, phases in stages.items():
+        if phases != {"初审", "复核"} or k not in approved:
+            warnings.append(f"{k} 分级签核未齐或节点尚未认可")
+    if votes:
+        warnings.append("本脚本仅检查字段与分工。请在工作台核对摘要、复核依据与冲突。")
     return warnings
 
 

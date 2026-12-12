@@ -6,7 +6,26 @@ English: [Overview](README.en.md) · [Skill instructions](SKILL.md)
 
 FTO（Freedom to Operate，自由实施分析）的关键不只是找到多少专利，而是知道何时有足够证据停止、何时必须追问、何时应当继续检索。本项目提供一套数据源无关、证据驱动、可调整的工作流程；不是专利数据库，也不保证绝对不侵权。
 
-## FTO Studio 2.3 · 原文、图纸与抽查
+## FTO Studio 2.4 · 律师复核与 Word 交付
+
+[下载项目 ZIP](https://github.com/df7220-pixel/china-fto-stop/archive/refs/heads/main.zip) · [五图操作说明](references/review-guide.md) · [回归测试](scripts/test_studio_review.py)
+
+在工作台选择争议节点 A1，进入「律师工作区」。可直接在本地浏览器完成以下工作：
+
+| 工作 | 操作与结果 |
+|---|---|
+| 权利人视角 | 由 Agent 或律师准备反方论证，逐项核查原文、回应及可能推翻结论的事实 |
+| 新旧版本 | 比较两份 JSON，识别节点与权项变化，登记后重审依赖项 |
+| 协同签核 | 合并同一版本的独立意见，初审和复核分人进行。保留冲突，正文修改使旧签核失效 |
+| Word 交付 | 导出全量可编辑 DOCX 内部稿，含对照表、争议、差异、抽查和复核记录 |
+
+![反方论证](references/images/review-1.png)
+
+![多人意见冲突](references/images/review-4.png)
+
+协作通过本地文件交接完成。SHA-256 核对正文一致性，无法认证签核人身份。请归档原始意见，按机构程序定稿。完整演示共 20 张图，另见下方原文阅读与基础审阅指南。
+
+## 原文、图纸与抽查
 
 [新增五图指南](references/p0-guide.md) · [本地启动器](scripts/fto_studio.py) · [浏览器测试](scripts/test_studio_p0.py)
 

@@ -17,7 +17,7 @@ python scripts/test_free_stack.py
 
 Original project code and documentation are licensed under the [MIT License](LICENSE). Third-party data, documents, APIs and models remain subject to their own applicable terms.
 
-## Offline review studio 2.3
+## Offline review studio 2.4
 
 [Download the HTML file](assets/FTO-Studio.html) and open it locally. The Chinese UI includes a fictional demo, claim-level filtering, a PDF and text reader, impact paths, review history and filtered CSV export. See the [illustrated walkthrough](references/studio-guide.md). Ask the agent for review.json per SKILL.md §8. Optionally run `python scripts/check_review.py review.json` with Python 3.9+. Save submitted reviews as JSON before closing. PDFs and pasted text are not embedded. Review status does not override search gates.
 
@@ -26,3 +26,7 @@ Original project code and documentation are licensed under the [MIT License](LIC
 ### Source text, drawings and exclusion sampling
 
 See the [five illustrated steps](references/p0-guide.md). To enable single-number retrieval from Google Patents, install requests and beautifulsoup4 and run `python scripts/fto_studio.py` from the repository root. Only submit public numbers you may disclose. Verify extracted claims and paragraphs against official records. Image regions and seeded exclusion reviews work offline. Save the project JSON, retain original files separately, and revisit affected decisions. Sampling is not a clearance test.
+
+### Adversarial review, revision comparison and offline handoff
+
+See the [illustrated review guide](references/review-guide.md). Compare stable node IDs across snapshots, document counterarguments and reopen affected findings. Merge named votes from identical copies before second-level review. Project changes retire approvals. SHA-256 detects content mismatches but does not authenticate reviewers. Export a full editable DOCX internal draft, including unresolved items. Check confidentiality and substantive evidence before release.
