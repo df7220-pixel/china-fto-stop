@@ -93,6 +93,7 @@ jobs:
       - run: python -m pip install requests numpy tokenizers onnxruntime
       - run: python scripts/contrast.py --dense
       - run: python scripts/prefix_probe.py
+      - run: python scripts/role_order.py
       - uses: actions/upload-artifact@v4
         with:
           name: contrast-${{ github.run_id }}
