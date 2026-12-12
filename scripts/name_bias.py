@@ -28,6 +28,9 @@ def measure(matrix):
             continue
         q,base=texts[p,i,r]
         named=texts[p,i,'shared'][1]
+        # Fit once to all 16 surface variants. Hold the reference pool constant.
+        ref=[dict(publication_id=str(j),title=t) for j,t in enumerate(base+named)]
+        fixed=rank(ref,q)[1]
         for n in range(8):
             for subset in combinations([j for j in range(8) if j!=i],n):
                 # Refit BM25 IDF to each changed candidate pool.
@@ -35,11 +38,11 @@ def measure(matrix):
                 bm=rank(pool,q)[1]
                 dense=[scores[p,i,'shared' if j in subset else 'neutral'][j] for j in range(8)]
                 counts[n,'total']+=1
-                for key,s in [('bm',list(bm.values())),('vec',dense)]:
+                for key,s in [('bm',list(bm.values())),('vec',dense),('fixed',[fixed[j+8] if j in subset else fixed[j] for j in range(8)])]:
                     end=position(s,i)[1]
                     for k in (1,3):
                         counts[n,key,k]+=end<=k
-    return [[n,counts[n,'total'],*[counts[n,key,k] for key in ('bm','vec') for k in (1,3)]] for n in range(8)]
+    return [[n,counts[n,'total'],*[counts[n,key,k] for key in ('bm','vec','fixed') for k in (1,3)]] for n in range(8)]
 
 
 if __name__=='__main__':

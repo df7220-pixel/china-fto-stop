@@ -40,6 +40,12 @@ jobs:
           python scripts/test_contrast.py
           python scripts/constraint_probe.py
           python scripts/check_crossed.py
+      - name: Motion response and naming controls
+        run: |
+          python scripts/test_behavior.py
+          python scripts/name_bias.py
+          python scripts/state_design.py
+          python scripts/threshold_probe.py
       - name: Report
         if: always()
         run: |
