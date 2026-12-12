@@ -1,0 +1,46 @@
+name: FTO quality
+on:
+  push:
+    branches: ['test/fto-quality']
+permissions:
+  contents: read
+jobs:
+  offline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Stop gate and retrieval tests
+        run: |
+          python scripts/test_regression.py
+          python scripts/test_free_stack.py
+          python scripts/test_quality.py
+      - name: Retrieve before loading answers
+        run: python scripts/quality.py retrieve
+      - name: Check known-item ranks
+        run: python scripts/quality.py score
+      - name: Report
+        if: always()
+        run: |
+          if test -f quality-output/summary.md; then cat quality-output/summary.md >> "$GITHUB_STEP_SUMMARY"; fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: retrieval-${{ github.run_id }}
+          path: quality-output/
+          retention-days: 14
+      - name: Browser dependencies
+        if: always() && !cancelled()
+        run: |
+          python -m pip install playwright python-docx
+          python -m playwright install --with-deps chromium
+      - name: Studio offline
+        if: always() && !cancelled()
+        run: |
+          python scripts/test_studio_p0.py
+          python scripts/test_studio_review.py

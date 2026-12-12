@@ -1,5 +1,7 @@
 # China FTO · When to Stop
 
+**独立测试分支** · [测试说明与样本范围](quality/README.md) · [自动运行记录](https://github.com/df7220-pixel/china-fto-stop/actions?query=branch%3Atest%2Ffto-quality)
+
 **面向中国大陆发明与实用新型专利的、人机协同的 FTO 工作 Skill。**
 
 English: [Overview](README.en.md) · [Skill instructions](SKILL.md)
