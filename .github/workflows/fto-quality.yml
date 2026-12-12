@@ -46,6 +46,8 @@ jobs:
           python scripts/name_bias.py
           python scripts/state_design.py
           python scripts/threshold_probe.py
+      - name: Adaptive evidence and error detection
+        run: python scripts/test_active.py
       - name: Report
         if: always()
         run: |
