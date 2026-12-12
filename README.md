@@ -6,7 +6,26 @@ English: [Overview](README.en.md) · [Skill instructions](SKILL.md)
 
 FTO（Freedom to Operate，自由实施分析）的关键不只是找到多少专利，而是知道何时有足够证据停止、何时必须追问、何时应当继续检索。本项目提供一套数据源无关、证据驱动、可调整的工作流程；不是专利数据库，也不保证绝对不侵权。
 
-## FTO Studio 2.2 · 人工复核
+## FTO Studio 2.3 · 原文、图纸与抽查
+
+[新增五图指南](references/p0-guide.md) · [本地启动器](scripts/fto_studio.py) · [浏览器测试](scripts/test_studio_p0.py)
+
+- **专利原文**：按 CN 号获取第三方公开文本，按权项、段号或关键词定位，绑定后切换特征可回跳。
+- **图纸标注**：从 Claim Chart 框选产品部位，从图中反查判断，按文件名和内容摘要隔离图纸版本。
+- **排除抽查**：重要候选全选，普通候选按种子抽样。记录维持或重新纳入的理由，导出批次，联动下游重审。
+
+![图纸与特征双向定位](references/images/p0-3.png)
+
+直接打开 HTML 可离线审阅。要在界面内按号获取公开文本，请下载整个项目，在根目录运行：
+
+```sh
+python -m pip install requests beautifulsoup4
+python scripts/fto_studio.py
+```
+
+仅在允许向 Google Patents 披露号码时使用在线获取。第三方提取可能缺失内容，需核对官方原件。抽查不替代逐项审查。
+
+## 人工复核与交接
 
 [下载离线 HTML](https://raw.githubusercontent.com/df7220-pixel/china-fto-stop/main/assets/FTO-Studio.html)（另存为 HTML） · [10 张实机图解](references/studio-guide.md) · [项目结构检查](scripts/check_review.py)
 

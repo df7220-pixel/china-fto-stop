@@ -1,8 +1,8 @@
 <!doctype html><html lang=zh><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>知衡 · FTO 审阅工作台</title>
 <style>
 *{box-sizing:border-box}body{font:15px/1.7 system-ui;background:#f4f5f1;color:#183837;margin:auto;max-width:1400px;padding:2%}header,aside,section{padding:22px;border-radius:14px;background:white}header{background:#103936;color:white;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}h1,h2,h3,p{margin:4px 0 12px}h1{font-size:23px}small{color:#597571;letter-spacing:1px}header small{color:#a4d4c6}button,select,input,textarea{color:#163c39;background:white;border:1px solid #cddbd6;border-radius:7px;padding:9px;font:inherit;margin:3px;max-width:100%}button{cursor:pointer}button:hover,.active{border-color:#108677;background:#e3f5ee}main{display:grid;grid-template-columns:26% 1fr 28%;gap:12px;margin:14px 0}aside,section{min-width:0;overflow-wrap:anywhere}nav button,input,textarea{width:100%;text-align:left;margin:4px 0}b{color:#a44b23}.ok{color:#167960}article{border-left:3px solid #b7d6ca;padding-left:14px;margin:16px 0;white-space:pre-wrap}summary{cursor:pointer}#bar{background:#e6ebe3;padding:12px;border-radius:9px;margin-top:12px}#apply{background:#116657;color:white}#err{color:#a22}pre{white-space:pre-wrap} @media(max-width:920px){main{display:block}aside,section{margin-top:10px}}@media print{header button,nav,textarea,input,select,#apply,details{display:none}main{display:block}}
-#cc{position:sticky;top:0;z-index:3;padding:10px 14px;margin-top:10px;box-shadow:0 4px 14px #143d3420}#cc summary{font-weight:650}#grid{overflow:auto;max-height:32vh}table{width:100%;border-collapse:separate;border-spacing:0;font-size:14px;text-align:left;min-width:900px}th,td{padding:8px;vertical-align:top;border-bottom:1px solid #dae5e0;white-space:pre-wrap;overflow-wrap:anywhere;max-width:260px}th{position:sticky;top:0;background:#184842;color:white}tr{cursor:pointer}tr:hover,tr.sel{background:#def2e9}.sel td:first-child{box-shadow:inset 4px 0 #168368}#cc:fullscreen{background:white;overflow:auto}#cc:fullscreen #grid{max-height:80vh}dialog{max-width:min(92vw,740px);border:0;border-radius:15px;color:inherit}dialog::backdrop{background:#123c3b66}#inputs{display:grid;grid-template-columns:1fr 1fr;gap:12px}#cc button,#cc select{padding:5px;font-size:14px}@media(max-width:900px),(max-height:650px){#cc{position:static}#inputs{display:block}}@media print{body.chartonly>*:not(#cc),#cc .tools{display:none!important}#cc{display:block;position:static}#grid{max-height:none;overflow:visible}table{min-width:0;font-size:10pt}tr{break-inside:avoid}th{position:static;color:black} @page{size:A4 landscape;margin:10mm}}#pair{display:flex;gap:8px}#grid{flex:1;min-width:0}#reader{width:44%;border-left:2px solid #cee2db;padding-left:8px}#reader iframe,#raw{width:100%;height:32vh;border:1px solid #d4e2dd;margin:0}#reader input{width:65px;padding:4px}#reader #find{width:130px}#cc:fullscreen #reader iframe,#cc:fullscreen #raw{height:72vh}#pair:has(#reader:not([hidden])) #grid{max-height:43vh}#cc:fullscreen #pair #grid{max-height:80vh}#reader small{display:block;overflow-wrap:anywhere}#grid th:first-child,#grid td:first-child{position:sticky;left:0;background:#e4f1ec;color:#17473e;z-index:1}#grid th:first-child{z-index:2}@media(max-width:900px){#pair{display:block}#reader{width:100%}}@media print{#reader{display:none}#pair{display:block}#pair #grid{max-height:none!important}}@media(max-height:860px){#cc:has(#reader:not([hidden])){position:static}}@media print{#pair:has(#reader:not([hidden])) #grid{max-height:none!important}#cc summary{display:block}}#ops{display:flex;gap:6px;flex-wrap:wrap;align-items:center;padding-top:8px}#ops button{font-size:14px;padding:7px 12px;margin:0}#ops small{margin-left:auto}#audit{width:min(920px,94vw);max-width:94vw;max-height:84vh;padding:24px}#audit table{min-width:0}#audit td{max-width:340px}#audit tr:hover{background:#eef6ef}#audit button{font-size:14px}#audit h2{color:#145c51}#audit .line{padding:12px 0;border-top:1px solid #dae5e0}#cc{position:static}#reader:has(#raw:not([hidden])){width:40%}#raw{line-height:1.8}#grid tr.sel td:first-child{background:#116657;color:white}#bar{font-size:14px}#cc:fullscreen #grid{max-height:78vh}button:focus-visible{outline:2px solid #248673}@media print{#ops{display:none}}#grid td,#grid th{padding:8px 10px}#grid table{min-width:1010px}#grid td:first-child{min-width:52px}#reader{padding-left:12px}#pair{gap:14px}#cc{background:#fff}#grid{scrollbar-gutter:stable}#grid th{white-space:nowrap}@media print{#grid table{min-width:0}#grid th{white-space:normal}}</style>
-<header><div><small>FTO　 /　 REVIEW STUDIO　　 2.2</small><h1 id="name"></h1>中国大陆 · 发明及实用新型　/　外观设计未评估</div><div><button onclick="$('file').click()">导入项目</button><input hidden id="file" type=file accept=".json"><button onclick="download()">保存项目</button><button onclick="download(true)">导出审阅报告</button></div></header>
+#cc{position:sticky;top:0;z-index:3;padding:10px 14px;margin-top:10px;box-shadow:0 4px 14px #143d3420}#cc summary{font-weight:650}#grid{overflow:auto;max-height:32vh}table{width:100%;border-collapse:separate;border-spacing:0;font-size:14px;text-align:left;min-width:900px}th,td{padding:8px;vertical-align:top;border-bottom:1px solid #dae5e0;white-space:pre-wrap;overflow-wrap:anywhere;max-width:260px}th{position:sticky;top:0;background:#184842;color:white}tr{cursor:pointer}tr:hover,tr.sel{background:#def2e9}.sel td:first-child{box-shadow:inset 4px 0 #168368}#cc:fullscreen{background:white;overflow:auto}#cc:fullscreen #grid{max-height:80vh}dialog{max-width:min(92vw,740px);border:0;border-radius:15px;color:inherit}dialog::backdrop{background:#123c3b66}#inputs{display:grid;grid-template-columns:1fr 1fr;gap:12px}#cc button,#cc select{padding:5px;font-size:14px}@media(max-width:900px),(max-height:650px){#cc{position:static}#inputs{display:block}}@media print{body.chartonly>*:not(#cc),#cc .tools{display:none!important}#cc{display:block;position:static}#grid{max-height:none;overflow:visible}table{min-width:0;font-size:10pt}tr{break-inside:avoid}th{position:static;color:black} @page{size:A4 landscape;margin:10mm}}#pair{display:flex;gap:8px}#grid{flex:1;min-width:0}#reader{width:44%;border-left:2px solid #cee2db;padding-left:8px}#reader iframe,#raw{width:100%;height:32vh;border:1px solid #d4e2dd;margin:0}#reader input{width:65px;padding:4px}#reader #find{width:130px}#cc:fullscreen #reader iframe,#cc:fullscreen #raw{height:72vh}#pair:has(#reader:not([hidden])) #grid{max-height:43vh}#cc:fullscreen #pair #grid{max-height:80vh}#reader small{display:block;overflow-wrap:anywhere}#grid th:first-child,#grid td:first-child{position:sticky;left:0;background:#e4f1ec;color:#17473e;z-index:1}#grid th:first-child{z-index:2}@media(max-width:900px){#pair{display:block}#reader{width:100%}}@media print{#reader{display:none}#pair{display:block}#pair #grid{max-height:none!important}}@media(max-height:860px){#cc:has(#reader:not([hidden])){position:static}}@media print{#pair:has(#reader:not([hidden])) #grid{max-height:none!important}#cc summary{display:block}}#ops{display:flex;gap:6px;flex-wrap:wrap;align-items:center;padding-top:8px}#ops button{font-size:14px;padding:7px 12px;margin:0}#ops small{margin-left:auto}#audit{width:min(920px,94vw);max-width:94vw;max-height:84vh;padding:24px}#audit table{min-width:0}#audit td{max-width:340px}#audit tr:hover{background:#eef6ef}#audit button{font-size:14px}#audit h2{color:#145c51}#audit .line{padding:12px 0;border-top:1px solid #dae5e0}#cc{position:static}#reader:has(#raw:not([hidden])){width:40%}#raw{line-height:1.8}#grid tr.sel td:first-child{background:#116657;color:white}#bar{font-size:14px}#cc:fullscreen #grid{max-height:78vh}button:focus-visible{outline:2px solid #248673}@media print{#ops{display:none}}#grid td,#grid th{padding:8px 10px}#grid table{min-width:1010px}#grid td:first-child{min-width:52px}#reader{padding-left:12px}#pair{gap:14px}#cc{background:#fff}#grid{scrollbar-gutter:stable}#grid th{white-space:nowrap}@media print{#grid table{min-width:0}#grid th{white-space:normal}}#lab{background:white;margin:12px 0;border-radius:12px;padding:14px}#lab summary{font-weight:600}#lab input:not([hidden]){width:170px;max-width:90%}#lab #qty{width:72px}#lab button{padding:6px 10px;font-size:14px}#lab #tabs button{background:#17473e;color:white}#alert,#meta{font-size:13px;color:#80501f;overflow-wrap:anywhere}#paras,#pool{max-height:420px;overflow:auto}#paras article{margin:8px}mark{background:#ffe79d}#canvas{position:relative;touch-action:none;align-self:start}#pic{width:100%;display:block}#canvas.armed{cursor:crosshair}#canvas.armed button{pointer-events:none}#lab .box{position:absolute;padding:0;margin:0;background:#06677824;color:#053330;border:2px solid #117c88;font-weight:bold}#lab .hot{background:#ffb73e66;border-color:#ce550d}#marks{overflow-wrap:anywhere}.duo{display:grid;grid-template-columns:2fr 1fr;gap:18px}#pool table{min-width:760px}@media(max-width:780px){.duo{display:block}}@media print{#lab{display:none}}</style>
+<header><div><small>FTO　 /　 REVIEW STUDIO　　 2.3</small><h1 id="name"></h1>中国大陆 · 发明及实用新型　/　外观设计未评估</div><div><button onclick="$('file').click()">导入项目</button><input hidden id="file" type=file accept=".json"><button onclick="download()">保存项目</button><button onclick="download(true)">导出审阅报告</button></div></header>
 <div id="bar"></div><div id="ops"><button onclick="audit('缺口清单')" id="gaps"></button><button onclick="audit('变更影响')">变更影响</button><button onclick="audit('复核历史')">复核历史</button><button onclick="nextOpen()">下一项可审</button><button onclick="csv()">导出当前表 CSV</button><small id="draft"></small></div>
 <dialog id="audit"><button style="float:right" onclick="$('audit').close()">关闭</button><h2 id="at"></h2><div id="inside"></div></dialog><div id="err"  role=alert></div>
 <details id="cc" open><summary>Claim Chart　/　权利要求对照表　<small id="count"></small></summary>
@@ -11,7 +11,21 @@
 <button onclick="switchMode()">全文 / PDF</button><span id="pages">第<input type=number min=1 id="page" value=1>页<button onclick="jump()">定位</button><button onclick="pin()">绑定此行</button></span>
 <span id="search" hidden><input id="find" placeholder="搜索原文"><button onclick="seek()">找下一处</button></span>
 <small id="info"></small><iframe title="本地专利 PDF" id="frame"></iframe><textarea hidden id="raw" placeholder="粘贴该专利全文，仅本次打开有效"></textarea></div></div></details>
-<dialog id="dlg"><h2 id="dt"></h2><div id="inputs"></div><input id="author" placeholder="审阅人"><input id="why" placeholder="修改理由"><b id="warn"></b><button onclick="commitRow()">保存并触发重审</button><button onclick="$('dlg').close()">取消</button></dialog><main><aside><small>01　审阅队列</small><input id="filter" placeholder="搜索编号、内容、类型"><label><input type=checkbox id="pending" style="width:auto"> 仅看待处理</label><nav id="list"></nav></aside>
+<dialog id="dlg"><h2 id="dt"></h2><div id="inputs"></div><input id="author" placeholder="审阅人"><input id="why" placeholder="修改理由"><b id="warn"></b><button onclick="commitRow()">保存并触发重审</button><button onclick="$('dlg').close()">取消</button></dialog><details open id="lab"><summary>证据核对　/　<span id="focusId"></span></summary>
+<div id="tabs"><button onclick="panel('pat')">原文段落</button><button onclick="panel('fig')">图纸标注</button><button onclick="panel('sample')">排除抽查</button><small id="hint">选中上方特征行后绑定证据</small></div>
+<div id="pat" hidden>
+<input id="pub" placeholder="CN…A / B / U"><button id="retrieve">获取公开文本</button><button onclick="$('importDoc').click()">导入专利 JSON</button><input type=file hidden id="importDoc" accept=".json">
+<input id="term" placeholder="段号或关键词"><button onclick="findRows()">查找</button><button onclick="jumpAnchor()">回到绑定段</button>
+<div id="meta"></div><div id="paras"></div></div>
+<div id="fig" hidden>
+<button onclick="$('picture').click()">选择本地图纸</button><input type=file hidden accept="image/png,image/jpeg,image/webp" id="picture">
+<button onclick="exampleFig()">演示图</button><button onclick="arm()">为当前项框选</button><span id="picName"></span>
+<div class="duo"><div id="canvas"><img id="pic" draggable=false alt="选择图片后拖拽画框"><div id="boxes"></div></div><div id="marks"></div></div></div>
+<div id="sample" hidden>
+<label>普通风险抽取数<input type=number min=0 value=2 id="qty"></label><label>复现种子<input id="seed" value="FTO-01"></label>
+<button onclick="sampleNow()">生成抽查批次</button><button onclick="exportPool()">导出批次 JSON</button>
+<p id="stats"></p><div id="pool"></div></div>
+<div id="alert" role=alert></div></details><main><aside><small>01　审阅队列</small><input id="filter" placeholder="搜索编号、内容、类型"><label><input type=checkbox id="pending" style="width:auto"> 仅看待处理</label><nav id="list"></nav></aside>
 <section><small id="kind"></small><h2 id="title"></h2><div id="detail"></div><h3>判断依赖</h3><div id="graph"></div></section>
 <aside><small>03　人工复核</small><h3 id="state"></h3><input id="who" placeholder="审阅人"><select id="act"><option>认可</option><option>驳回</option><option>补证</option><option>重检</option><option>修改</option></select><textarea id="note" rows=4 placeholder="必填 · 依据、异议或补查要求"></textarea><textarea id="edit" hidden rows=4 placeholder="修订后的判断"></textarea><button id="apply">记录并更新影响范围</button><p id="feedback"></p><h3>本项历史</h3><div id="log"></div></aside></main>
 <details><summary>使用说明与项目数据格式</summary><p>离线运行。刷新或关闭前保存 JSON，重新导入即可继续。导出报告为 Markdown。审阅人自填，历史可编辑，无电子签名。文件包含全部项目资料，请按保密要求保管。</p>
@@ -121,6 +135,10 @@ data.history.push({id,who,note,action:'修改',time:new Date().toISOString(),bef
 n.chart=a;index(data);dirty=true;$('dlg').close();$('who').value=who;draw();$('feedback').textContent='对照已更新，请核对下方原判断及依赖，保存项目。'}
 function full(){if(document.fullscreenElement)document.exitFullscreen();else $('cc').requestFullscreen()}
 function printChart(){document.body.classList.add('chartonly');window.print();document.body.classList.remove('chartonly')}
+for(let [i,title,reason] of [[1,'P2 · 弹性锁定','仅按摘要筛除，须复核完整权项'],[2,'P3 · 轴套','初筛为固定连接，待查从属关系'],[3,'P4 · 限位件','初筛限定单向棘轮'],[4,'P5 · 夹持架','初筛限定滑动连接'],[5,'P6 · 铰链','初筛限定双轴结构']]){
+ data.nodes.push({id:'X'+i,title,type:'排除候选',text:reason,priority:i===1?'优先':'普通',deps:[],source:'模拟台账 / 第 '+i+' 条'})
+ data.nodes.find(n=>n.id==='S2').deps.push('X'+i)
+}
 let id='A1',map,status,children,dirty=false
 const actions=['认可','驳回','补证','重检','修改'],valid=s=>typeof s==='string'&&s.trim()
 function descendants(k,ch=children){let set=new Set(ch.get(k));for(let x of set)for(let y of ch.get(x))set.add(y);return [...set]}
@@ -140,10 +158,10 @@ if(!m.has(r.id)||!actions.includes(r.action)||![r.who,r.note,r.time].every(valid
 if(r.action==='认可'){if(m.get(r.id).deps.some(k=>s.get(k)!=='认可'))throw Error('请先认可全部直接依据')}
 else for(let x of descendants(r.id,ch))s.set(x,'重审')
 s.set(r.id,r.action==='修改'?'待审':r.action)}
-map=m;status=s;children=ch}
+validateP0(d,m);map=m;status=s;children=ch}
 const badge=k=>'<b class="'+(status.get(k)==='认可'?'ok':'')+'">'+status.get(k)+'</b>'
 const link=k=>'<button onclick="go(\''+k+'\')">'+esc(k+' '+map.get(k).title)+' · '+badge(k)+'</button>'
-function go(k){
+function go(k){cancelDraw();tell('');
 $('audit').close()
 if($('note').value.trim()||$('act').value==='修改'&&$('edit').value!==map.get(id)?.text)drafts.set(id,[$('note').value,$('act').value,$('edit').value,$('who').value]);else drafts.delete(id)
 id=k;let d=drafts.get(id);$('note').value=d?.[0]||'';$('act').value=d?.[1]||'认可';$('act').onchange();$('feedback').textContent='';draw();if(d){$('edit').value=d[2];$('who').value=d[3]}
@@ -151,7 +169,7 @@ $('draft').textContent=drafts.size?'有 '+drafts.size+' 项临时草稿，记录
 syncReader()}
 function list(){ $('list').innerHTML=data.nodes.filter(n=>(!$('pending').checked||status.get(n.id)!=='认可')&&JSON.stringify(n).toLowerCase().includes($('filter').value.toLowerCase())).map(n=>link(n.id).replace('<button ',n.id===id?'<button class=active ':'<button ')).join('')||'无匹配项'}
 const fields={text:'当前记录',source:'证据定位 / 规则出处',against:'最强反方意见',assumption:'关键假设',reopen:'重新审查条件'}
-function draw(){
+function draw(){refreshLab();
 let n=map.get(id),down=descendants(id),left=[...status.values()].filter(x=>x!=='认可').length
 $('name').textContent=data.project;$('bar').textContent='共 '+map.size+' 项　 /　 待处理 '+left+' 项　 /　 '+(left?'复核未完成':'复核已完成，仍须核对原停止协议')+'　 ·　 人工认可仅确认记录，不代表低风险'
 list();chart();$('kind').textContent='02　'+id+' / '+n.type;$('title').textContent=n.title;$('state').textContent=id+' · '+status.get(id)
@@ -172,8 +190,161 @@ function download(report=false){
 if(hasDraft()&&!confirm('未提交意见不会随文件导出。仍要继续吗？'))return
 let content=report?['# '+data.project,'内部复核记录，非风险结论。中国大陆发明与实用新型，未评估外观设计。',...data.nodes.map(n=>['## '+n.id+' '+n.title+' / '+status.get(n.id),'依据 '+n.deps.join(', '),...(n.chart?labels.map((l,i)=>l+'　'+n.chart[i]):[]),...Object.entries(fields).map(([k,v])=>v+'　'+(n[k]||'未记录'))].join('\n\n')),'## 审阅历史',...data.history.map(r=>JSON.stringify(r))].join('\n\n'):JSON.stringify(data,null,2)
 let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([content],{type:'text/plain;charset=utf-8'}));a.download='FTO-'+Date.now()+(report?'.md':'.json');a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);if(!report)dirty=false}
-$('file').onchange=async e=>{try{let f=e.target.files[0];if(!f||(dirty||hasDraft())&&!confirm('尚未保存，继续导入会替换当前记录。'))return;let d=JSON.parse((await f.text()).replace(/^\uFEFF/,''));index(d);drafts.clear();$('note').value='';$('act').value='认可';$('who').value='';resetReader();data=d;dirty=false;$('filter').value='';$('pending').checked=false;$('err').textContent='';go(d.nodes[0].id)}catch(e){$('err').textContent='导入失败 · '+e.message}finally{$('file').value=''}}
+$('file').onchange=async e=>{try{let f=e.target.files[0];if(!f||(dirty||hasDraft())&&!confirm('尚未保存，继续导入会替换当前记录。'))return;let d=JSON.parse((await f.text()).replace(/^\uFEFF/,''));index(d);drafts.clear();$('note').value='';$('act').value='认可';$('who').value='';resetReader();resetLab();data=d;dirty=false;$('filter').value='';$('pending').checked=false;$('err').textContent='';go(d.nodes[0].id)}catch(e){$('err').textContent='导入失败 · '+e.message}finally{$('file').value=''}}
 onbeforeunload=e=>{if(dirty||hasDraft()){e.preventDefault();e.returnValue=''}}
+let doc=null, picKey='', revision=0, drawing=false,startPoint=null
+const tell=s=>$('alert').textContent=s
+function panel(k){cancelDraw();
+ for(let x of ['pat','fig','sample'])$(x).hidden=x!==k
+ $('lab').open=true;tell('');refreshLab()
+}
+function refreshLab(){
+ $('focusId').textContent=id+' · '+map.get(id).title
+ $('hint').textContent='当前 '+id+'　·　点击行或图框切换审阅对象'
+ if(!$('fig').hidden)paint()
+ if(!$('sample').hidden)renderPool()
+ if(!$('pat').hidden)jumpAnchor()
+}
+function resetLab(){
+ revision++;doc=null;picKey='';drawing=false;startPoint=null
+ $('pic').removeAttribute('src')
+ for(let k of ['paras','meta','boxes','marks','picName','pool','alert'])$(k).replaceChildren()
+ for(let k of ['pub','term'])$(k).value=''
+}
+function loadDoc(d){
+ if(!d||!/^CN\d{5,12}[ABCUY]\d?$/.test(d.number)||!Array.isArray(d.rows)||!d.rows.length||!d.rows.every(x=>valid(x.label)&&valid(x.text)))throw Error('专利 JSON 格式不符')
+ doc=d;$('pub').value=d.number;$('term').value=''
+ $('meta').textContent=[d.number,d.title,d.source,d.retrieved,'提取文本，需核对官方原件、版本及图表'].filter(Boolean).join(' · ')
+ jumpAnchor()
+}
+$('retrieve').onclick=async()=>{
+ let n=$('pub').value.trim().toUpperCase(),v=revision
+ if(!/^CN\d{5,12}[ABCUY]\d?$/.test(n))return tell('请输入含文献种类代码的完整 CN 文献号')
+ if(location.hostname!=='127.0.0.1')return tell('联网获取需在仓库目录运行 python scripts/fto_studio.py，也可直接导入该脚本生成的 JSON。')
+ $('retrieve').disabled=true;tell('正在从 Google Patents 获取 '+n+'，仅发送文献号…')
+ try{let r=await fetch('/cn',{method:'POST',headers:{'X-Studio':'cn'},body:n}),d=await r.json()
+ if(v!==revision)return
+ if(!r.ok||d.number!==n)throw Error(d.error||'文献号不一致')
+ loadDoc(d)}catch(e){tell('获取失败，现有文本未更新。'+e.message)}finally{$('retrieve').disabled=false}
+}
+$('importDoc').onchange=async e=>{let f=e.target.files[0],v=revision;if(!f)return
+ try{let obj=JSON.parse((await f.text()).replace(/^\uFEFF/,''));if(v===revision)loadDoc(obj)}catch(x){tell(x.message)}finally{e.target.value=''}}
+function jumpAnchor(){
+ let a=map.get(id).paragraph
+ if(!doc)return tell(a?'请先加载 '+a.number+' · '+a.label:'本机服务模式仅向 Google Patents 提交公开号。也可导入离线 JSON。')
+ if(a&&a.number!==doc.number){$('paras').replaceChildren();return tell('此项绑定 '+a.number+'，请切换文献。')}
+ $('term').value=a?a.label:(map.get(id).chart?.[1]||'')
+ findRows(a)
+}
+function findRows(anchor){
+ if(!doc)return tell('请先获取或导入文献')
+ let q=$('term').value.trim(),hits=doc.rows.map((r,i)=>[r,i]).filter(([r])=>anchor?r.label===anchor.label:r.label.includes(q)||r.text.includes(q))
+ if(!hits.length&&!anchor&&q){tell('没有完全匹配，已显示前 100 条。可缩短关键词。');hits=doc.rows.map((r,i)=>[r,i])}
+ else tell(hits.length+' 条匹配，仅列前 100 条。'+(anchor&&!hits.length?'原锚点缺失，请复核。':''))
+ $('paras').innerHTML=hits.slice(0,100).map(([r,i])=>'<article><button onclick="bindPara('+i+')">绑定 '+esc(id)+'</button> <b>'+esc(r.label)+'</b>　'+(anchor?'<mark>'+esc(r.text)+'</mark>':q?esc(r.text).split(esc(q)).join('<mark>'+esc(q)+'</mark>'):esc(r.text))+'</article>').join('')
+ $('paras').scrollTop=0
+}
+function evidence(note,apply){
+ let who=$('who').value.trim()||prompt('请填写审阅人，变更将触发本项及下游重审')?.trim()
+ if(!who)return false
+ $('who').value=who
+ let n=structuredClone(data);apply(n.nodes.find(x=>x.id===id))
+ n.history.push({id,who,action:'修改',note,time:new Date().toISOString()})
+ index(n);data=n;dirty=true;draw();refreshLab();tell(note+' · 请保存项目');return true
+}
+function bindPara(i){
+ let p=doc.rows[i],a={number:doc.number,label:p.label,source:doc.source||'手动导入',retrieved:doc.retrieved||''},old=map.get(id).paragraph
+ evidence('段落定位 '+(old?old.number+' '+old.label+' → ':'')+a.number+' '+a.label,n=>n.paragraph=a)
+}
+function exampleFig(){
+ let c=document.createElement('canvas');c.width=840;c.height=350
+ let ctx=c.getContext('2d');ctx.fillStyle='#eff5f2';ctx.fillRect(0,0,840,350)
+ ctx.strokeStyle='#25585a';ctx.lineWidth=4;ctx.fillStyle='#b4d3cc'
+ ctx.fillRect(110,261,620,44);ctx.strokeRect(110,261,620,44)
+ ctx.beginPath();ctx.moveTo(245,260);ctx.lineTo(565,43);ctx.lineTo(612,91);ctx.lineTo(333,260);ctx.closePath();ctx.fill();ctx.stroke()
+ for(let r of [61,36,15]){ctx.beginPath();ctx.arc(313,213,r,0,7);ctx.fillStyle=r===36?'#dfa750':'#e0eae7';ctx.fill();ctx.stroke()}
+ ctx.font='20px system-ui';ctx.fillStyle='#17473e';ctx.fillText('样机 A   /   结构示意',30,40);ctx.fillText('支臂',620,103);ctx.fillText('摩擦定位组件',400,222);ctx.fillText('底座',660,292)
+ setPicture('演示支架',c.toDataURL())
+}
+function setPicture(key,url){
+ cancelDraw();if($('pic').src.startsWith('blob:'))URL.revokeObjectURL($('pic').src);picKey=key;$('pic').src=url;$('picName').textContent=key.split('|')[0];paint()
+}
+$('picture').onchange=async e=>{
+ let f=e.target.files[0],v=revision;if(!f)return;e.target.value=''
+ if(!['image/png','image/jpeg','image/webp'].includes(f.type))return tell('请使用 PNG、JPEG 或 WebP')
+ let buf=await f.arrayBuffer(),hash=await crypto.subtle.digest('SHA-256',buf)
+ if(v!==revision)return
+ let key=f.name+'|'+Array.from(new Uint8Array(hash),x=>x.toString(16).padStart(2,'0')).join('')
+ setPicture(key,URL.createObjectURL(f))
+}
+$('pic').onerror=()=>{picKey='';tell('图片无法显示，请检查文件')}
+function paint(){
+ let list=[],boxes=[]
+ for(let n of data.nodes)for(let [j,a] of (n.marks||[]).entries()){
+ let [x,y,w,h]=a.rect
+ if(a.file===picKey)boxes.push('<button class="box '+(n.id===id?'hot':'')+'" style="left:'+x+'%;top:'+y+'%;width:'+w+'%;height:'+h+'%" onclick="go(\''+n.id+'\')">'+n.id+'</button>')
+ if(n.id===id||a.file===picKey)list.push('<div>'+link(n.id)+' '+esc(a.file.split('|')[0])+(n.id===id?' <button onclick="removeMark('+j+')">移除</button>':'')+'</div>')
+ }
+ $('boxes').innerHTML=boxes.join('');$('marks').innerHTML=list.join('')||'尚无关联。框选图中部位后，点击框可返回对应特征。'
+}
+function removeMark(j){evidence('移除图纸框 '+JSON.stringify(map.get(id).marks[j]),n=>n.marks.splice(j,1))}
+function arm(){
+ if(!picKey||!$('pic').naturalWidth)return tell('请先载入图纸')
+ drawing=true;$('canvas').classList.add('armed');tell('拖动框选 '+id+' 对应部位')
+}
+function pos(e){let r=$('canvas').getBoundingClientRect();return [(e.clientX-r.left)/r.width*100,(e.clientY-r.top)/r.height*100].map(x=>Math.min(100,Math.max(0,x)))}
+function rect(e){let [x,y]=pos(e),[a,b]=startPoint;return [Math.min(x,a),Math.min(y,b),Math.abs(x-a),Math.abs(y-b)].map(x=>+x.toFixed(3))}
+$('canvas').onpointerdown=e=>{if(!drawing)return;startPoint=pos(e);$('canvas').setPointerCapture(e.pointerId);$('boxes').insertAdjacentHTML('beforeend','<div class="box hot" id="ghost"></div>')}
+$('canvas').onpointermove=e=>{if(!startPoint||!$('ghost'))return;let [x,y,w,h]=rect(e);$('ghost').style.cssText='left:'+x+'%;top:'+y+'%;width:'+w+'%;height:'+h+'%'}
+function cancelDraw(){drawing=false;startPoint=null;$('canvas').classList.remove('armed');$('ghost')?.remove()}
+$('canvas').onpointercancel=cancelDraw
+$('canvas').onpointerup=e=>{if(!startPoint)return;let r=rect(e);cancelDraw()
+ if(r[2]<1||r[3]<1)return tell('框选范围太小')
+ evidence('新增图纸框 '+picKey.split('|')[0]+' '+r.join(','),n=>(n.marks??=[]).push({file:picKey,rect:r}))}
+function validateP0(d,m){
+ for(let n of d.nodes)if(n.type==='排除候选'&&n.priority!==undefined&&!['普通','优先'].includes(n.priority))throw Error('无效抽查分级 '+n.id)
+ for(let n of d.nodes){
+ if(n.paragraph!==undefined&&(!n.paragraph||!/^CN\d{5,12}[ABCUY]\d?$/.test(n.paragraph.number)))throw Error('文献号不合法')
+ if(n.paragraph&&(!valid(n.paragraph.label)||!valid(n.paragraph.number)))throw Error('段落编号无效')
+ if(n.marks!==undefined&&(!Array.isArray(n.marks)||!n.marks.every(a=>valid(a.file)&&Array.isArray(a.rect)&&a.rect.length===4&&a.rect.every(x=>Number.isFinite(x)&&x>=0&&x<=100)&&a.rect[0]+a.rect[2]<=100.01&&a.rect[1]+a.rect[3]<=100.01)))throw Error('图纸坐标无效')
+ }
+ if(d.batches!==undefined&&(!Array.isArray(d.batches)||!d.batches.every(b=>Array.isArray(b.ids)&&b.ids.every(x=>m.get(x)?.type==='排除候选')&&Array.isArray(b.reviews)&&b.reviews.every(r=>b.ids.includes(r.id)&&valid(r.who)&&valid(r.note)&&valid(r.result)))))throw Error('抽查记录无效')
+}
+function sampleNow(){
+ let all=data.nodes.filter(n=>n.type==='排除候选').sort((a,b)=>a.id<b.id?-1:1)
+ let seed=$('seed').value.trim(),qty=Number($('qty').value)
+ if(!all.length||!seed||!Number.isSafeInteger(qty)||qty<0)return tell('请核对候选池、种子和抽取数')
+ let must=all.filter(n=>n.priority!=='普通'),rest=all.filter(n=>n.priority==='普通')
+ let z=2166136261;for(let c of seed)z=Math.imul(z^c.codePointAt(0),16777619)>>>0
+ for(let i=rest.length-1;i>0;i--){z=(Math.imul(z,1664525)+1013904223)>>>0;let j=Math.floor(z/4294967296*(i+1));[rest[i],rest[j]]=[rest[j],rest[i]]}
+ let ids=[...must,...rest.slice(0,qty)].map(n=>n.id)
+ if(!ids.length)return tell('抽查数量为零')
+ ;(data.batches??=[]).push({time:new Date().toISOString(),seed,qty,universe:all.map(n=>({id:n.id,title:n.title,priority:n.priority,reason:n.text,source:n.source})),ids,reviews:[]})
+ dirty=true;renderPool();tell('已生成新批次，旧批次随项目保存。抽查不能替代完整审查。')
+}
+function renderPool(){
+ let b=data.batches?.at(-1),all=data.nodes.filter(n=>n.type==='排除候选')
+ $('stats').textContent='候选池 '+all.length+' 项 · 优先及未分级全部纳入，普通项按种子无放回抽取。'+(b?'本批 '+b.ids.length+' 项，种子 '+b.seed+' · 已处理 '+new Set(b.reviews.map(r=>r.id)).size+' 项':'')
+ $('pool').innerHTML=b?'<table><thead><tr><th>候选</th><th>排除依据</th><th>本批记录</th><th>复核操作</th></tr></thead><tbody>'+b.ids.map(k=>{
+ let n=map.get(k),r=b.reviews.filter(x=>x.id===k).at(-1)
+ return '<tr><td>'+link(k)+'<br>'+esc(n.priority||'未分级')+'</td><td>'+esc(n.text)+'<br>'+esc(n.source||'来源待补')+'</td><td>'+esc(r?r.result+' · '+r.note:'待抽查')+'</td><td>'+['维持排除','重新纳入'].map(x=>'<button onclick="reviewPick(\''+k+'\',\''+x+'\')">'+x+'</button>').join('')+'</td></tr>'}).join('')+'</tbody></table>':'请在项目中将被筛除的候选逐件记录为「排除候选」节点。'
+}
+function reviewPick(k,result){
+ let who=$('who').value.trim()||prompt('审阅人')?.trim(),note=prompt('请说明核对的原文、证据及理由')?.trim()
+ if(!who||!note)return tell('未记录，需审阅人及理由')
+ if(result==='维持排除'&&status.get(k)==='重检'&&!confirm('这项曾要求重检。确认已经重新比对，且意见中已记录新证据？'))return
+ let d=structuredClone(data),time=new Date().toISOString()
+ d.batches.at(-1).reviews.push({id:k,who,result,note,time})
+ d.history.push({id:k,who,time,action:result==='重新纳入'?'重检':'认可',note:result+' · '+note})
+ try{index(d)}catch(e){return tell(e.message)}
+ data=d;dirty=true;$('who').value=who;draw();renderPool();tell(result==='重新纳入'?'已标记重检。请回到候选台账，重新比对并复查同类排除理由。':'已记录本次意见。')
+}
+function exportPool(){
+ if(!data.batches?.length)return tell('请先生成批次')
+ let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({project:data.project,batches:data.batches},null,2)],{type:'application/json'}));a.download='audit-batches.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)
+}
+
 index(data);draw()
 </script></html>
+
 
