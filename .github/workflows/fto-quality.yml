@@ -30,6 +30,11 @@ jobs:
         run: python scripts/experiment.py evaluate
       - name: Check title drift and replay frozen claim ranks
         run: python scripts/claim_experiment.py score
+      - name: Fixed budget contrasts and marginal yield
+        run: |
+          python scripts/test_paired.py
+          python scripts/budget.py
+          python scripts/supplement.py
       - name: Report
         if: always()
         run: |
