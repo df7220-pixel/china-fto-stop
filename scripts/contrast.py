@@ -30,6 +30,10 @@ def cases():
             yield 'chain_control',i,bit,f'{a}驱动{b}，{b}驱动{c}',f'{a}驱动{b}，{b}驱动{c}',f'{c}由{a}驱动，{b}由{a}驱动'
             yield 'negative_query',i,bit,f'{a}不驱动{b}',f'{a}不驱动{b}',f'{b}由{a}驱动'
             yield 'mediator',i,bit,f'{a}通过{b}带动{c}',f'{a}驱动{b}，{b}驱动{c}',f'{a}驱动{c}，{c}驱动{b}'
+            yield 'passive_flip',i,bit,f'{b}由{a}驱动',f'{a}驱动{b}',f'{b}驱动{a}'
+            yield 'polarity_balanced',i,bit,f'{a}不驱动{b}',f'{a}无法驱动{b}',f'{a}驱动{b}'
+            yield 'chain_balanced',i,bit,f'{a}通过{b}带动{c}',f'{a}驱动{b}，{b}驱动{c}',f'{a}驱动{b}，{a}驱动{c}'
+            yield 'role',i,bit,f'{a}驱动{b}',f'{a}带动{b}',f'{a}驱动{b}的传感器'
     for i,(a,b) in enumerate(JOINTS):
         for bit,(joint,yes,no) in enumerate(TYPES):
             yield 'symmetric',i,bit,f'{a}与{b}{joint}',f'{b}与{a}{joint}',f'{a}与{b}{TYPES[1-bit][0]}'
@@ -40,7 +44,7 @@ def cases():
 
 
 def measure(dense=False):
-    encoder=Encoder(Path('.')) if dense else None
+    encoder=Encoder() if dense else None
     rows=[]
     for task,i,bit,q,p,n in cases():
         docs=[dict(publication_id=str(j),title=t) for j,t in enumerate([p,n])]
