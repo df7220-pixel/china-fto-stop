@@ -104,3 +104,24 @@ jobs:
           name: contrast-${{ github.run_id }}
           path: quality-output/
           retention-days: 14
+
+  behavior:
+    if: contains(github.event.head_commit.message, '[behavior]')
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install requests numpy tokenizers onnxruntime
+      - run: python scripts/behavior.py --dense
+      - uses: actions/upload-artifact@v4
+        with:
+          name: behavior-${{ github.run_id }}
+          path: quality-output/behavior.json
+          retention-days: 14
