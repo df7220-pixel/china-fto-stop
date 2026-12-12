@@ -120,8 +120,9 @@ jobs:
           python-version: '3.12'
       - run: python -m pip install requests numpy tokenizers onnxruntime
       - run: python scripts/behavior.py --dense
+      - run: python scripts/name_bias.py --dense
       - uses: actions/upload-artifact@v4
         with:
           name: behavior-${{ github.run_id }}
-          path: quality-output/behavior.json
+          path: quality-output/
           retention-days: 14
