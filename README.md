@@ -6,6 +6,25 @@ English: [Overview](README.en.md) · [Skill instructions](SKILL.md)
 
 FTO（Freedom to Operate，自由实施分析）的关键不只是找到多少专利，而是知道何时有足够证据停止、何时必须追问、何时应当继续检索。本项目提供一套数据源无关、证据驱动、可调整的工作流程；不是专利数据库，也不保证绝对不侵权。
 
+## FTO Studio 2.2 · 人工复核
+
+[下载离线 HTML](https://raw.githubusercontent.com/df7220-pixel/china-fto-stop/main/assets/FTO-Studio.html)（另存为 HTML） · [10 张实机图解](references/studio-guide.md) · [项目结构检查](scripts/check_review.py)
+
+![逐特征比对与专利原文联动](references/images/studio-2.png)
+
+**先试一个问题**：如果拆解证据 E1 用错了样机，哪些判断要重做？打开内置示例，选 E1 → 变更影响。可以看到 7 个受影响节点，以及它们与 E1 的关系。再点「补证」记录异议，独立权8保留原状态。
+
+![E1 的变更影响预览](references/images/studio-4.png)
+
+| 审阅任务 | 工具 |
+|---|---|
+| 逐项核对专利 | Claim Chart、全文精确匹配、PDF 页码绑定、分项编辑 |
+| 找到待处理项 | 缺口清单、变更影响、下一项可审 |
+| 团队交接 | 复核历史、项目 JSON、筛选后 CSV、打印及 Markdown 摘要 |
+| 导入前检查 | Python 3.9+ 可运行 `python scripts/check_review.py review.json`，检查引用、循环及复核顺序 |
+
+![审阅工具栏](references/images/studio-8.png)
+
 ## 核心功能
 
 - 技术特征及协同关系建模；保留必要的组合、子系统和独立部件检索路径。
@@ -30,6 +49,17 @@ git clone https://github.com/df7220-pixel/china-fto-stop.git
 > 请使用 China FTO · When to Stop 对我的阀门产品进行中国大陆技术专利 FTO 初筛。优先免费数据，未经我允许不得向外部接口传输未公开技术方案。请先问我最影响检索的几个问题，并在每轮检索后说明下一步及停止条件。
 
 没有检索工具时，仍可由 Agent 生成检索式、整理用户上传/导出的结果及进行条件化比对，但必须注明未执行的检索与证据不足，不能视为完成全面检索。
+
+### 离线审阅与专利原文
+
+下载 [FTO-Studio.html](assets/FTO-Studio.html) 后在桌面浏览器打开。默认展示虚构案例。可向 Agent 提出：
+
+> 请按 SKILL.md 第 8 节，逐特征生成 review.json，列明每项判断的直接依据、反方意见、证据缺口和重审条件。
+
+1. 在“导入项目”中选择 JSON。点击 Claim Chart 的特征行，核对下方依据和复核历史。
+2. 打开“专利原文”，选择本地 PDF，按文件实际页序定位并绑定。跳页依赖浏览器，请核对版本和实际页码。也可粘贴全文，按原文精确匹配。扫描件需先 OCR。
+3. 记录异议或修改后检查下游重审项。对照行与原判断需人工核对。认可不等于排除风险，停止条件仍按原协议审查。
+4. 关闭前保存项目。JSON 含批注、文件名和项目数据，不嵌入 PDF 或粘贴的全文。重新打开需重选文件。审阅记录可编辑，不具备签名防篡改功能。请勿上传真实项目到本仓库。
 
 ### 执行条件
 
@@ -80,7 +110,7 @@ python scripts/epo_ops.py search --query "pn=CN AND ti=valve"
 - [SKILL.md](SKILL.md)：主流程、权限及停止判断
 - [references/](references/)：中国法律、案例触发器、研究方法、接口、输出和测试示例
 - [scripts/](scripts/)：免费及可选商业适配器、本地重排序、停止门槛结构检查
-- [assets/](assets/)：纯虚构记录及 SQL 模板
+- [assets/](assets/)：离线工作台、虚构记录及 SQL 模板
 
 ## 测试与局限
 
