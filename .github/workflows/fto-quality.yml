@@ -35,6 +35,11 @@ jobs:
           python scripts/test_paired.py
           python scripts/budget.py
           python scripts/supplement.py
+      - name: Mechanical contrasts and cross-case transfer
+        run: |
+          python scripts/test_contrast.py
+          python scripts/constraint_probe.py
+          python scripts/check_crossed.py
       - name: Report
         if: always()
         run: |
