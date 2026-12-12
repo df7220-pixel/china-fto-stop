@@ -50,3 +50,26 @@ jobs:
         run: |
           python scripts/test_studio_p0.py
           python scripts/test_studio_review.py
+
+  semantic:
+    if: contains(github.event.head_commit.message, '[claim-live]')
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install requests beautifulsoup4 numpy tokenizers onnxruntime
+      - run: python scripts/semantic_live.py
+      - run: python scripts/paired.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: semantic-${{ github.run_id }}
+          path: quality-output/
+          retention-days: 14
