@@ -1,0 +1,960 @@
+{
+  "3": {
+    "locks": [
+      "58b841cddc3169555809d66d5afdb69b7ab3a7b1d6c2609dba92e2fe2be9021f",
+      "6d7615c71135fd5621beca3ace284376b2e760c6c53fc0b52bea260f8dc751e2",
+      "d88851900e204ef4cf44f612d599191b21ebaf1e052e82477fffc19f5a57189c"
+    ],
+    "manifest": {
+      "2014-12-31": {
+        "count": 19,
+        "claims": 288,
+        "corpus": "f87bc978a9198e3a9311f218fbf38e356e3fd6a2649da228a5724edea0c0db83"
+      },
+      "2015-12-31": {
+        "count": 26,
+        "claims": 341,
+        "corpus": "cac58d5cd2c692976c938b72e0a4f04c3d43d4e03dfbe06f7ac2d1d1917108c6"
+      },
+      "2017-12-31": {
+        "count": 34,
+        "claims": 398,
+        "corpus": "66cec15a8ab428aa41ad078d533f24bd8c7cfd1f67a9e31e6ea0a3c7eddb0850"
+      },
+      "2019-12-31": {
+        "count": 38,
+        "claims": 447,
+        "corpus": "381ffad9cc9a05243db2248a798b82a91c826c0d69861332b3430179f43263e0"
+      },
+      "all": {
+        "count": 47,
+        "claims": 538,
+        "corpus": "7059f7492d570dab6e2a91371109aa49c405c39d3d84d4dfba098763e7b4da90"
+      }
+    },
+    "rows": [
+      {
+        "arm": "plain",
+        "id": "P17",
+        "base": 10,
+        "ranks": [
+          [
+            5,
+            5
+          ],
+          [
+            null,
+            null
+          ]
+        ],
+        "rejected": [
+          "",
+          "no-new-tokens"
+        ],
+        "read": false,
+        "top5": true,
+        "tokens": [
+          534,
+          46
+        ],
+        "seconds": 8.38,
+        "queries": [
+          "汽车前窗雨刷刷片、弯钩形刷臂、可挠爪、盖子、凸起",
+          "汽车前窗雨刷刷片、弯钩形刷臂、可挠爪、盖子、凸起"
+        ]
+      },
+      {
+        "arm": "plain",
+        "id": "P42",
+        "base": 1,
+        "ranks": [
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            2
+          ]
+        ],
+        "rejected": [
+          "",
+          ""
+        ],
+        "read": true,
+        "top5": true,
+        "tokens": [
+          440,
+          57
+        ],
+        "seconds": 7.44,
+        "queries": [
+          "自拍杆、手机配件、伸缩杆、摄影工具、智能配件、手持设备、电子附件、光学伸缩",
+          "自拍杆、伸缩杆、夹持装置、载物台、夹紧机构、夹持钳、连接臂、固定臂、运动"
+        ]
+      },
+      {
+        "arm": "plain",
+        "id": "P83",
+        "base": 1,
+        "ranks": [
+          [
+            1,
+            1
+          ],
+          [
+            null,
+            null
+          ]
+        ],
+        "rejected": [
+          "",
+          "no-new-tokens"
+        ],
+        "read": true,
+        "top5": true,
+        "tokens": [
+          413,
+          30
+        ],
+        "seconds": 5.5,
+        "queries": [
+          "无线接入设备、浏览器、网站地址、跳转响应、认证页",
+          "无线接入设备、浏览器、网站地址、跳转响应、认证页"
+        ]
+      },
+      {
+        "arm": "routed",
+        "id": "P17",
+        "base": 10,
+        "ranks": [
+          [
+            4,
+            4
+          ],
+          [
+            null,
+            null
+          ]
+        ],
+        "rejected": [
+          "",
+          "no-new-tokens"
+        ],
+        "read": false,
+        "top5": true,
+        "tokens": [
+          2343,
+          30
+        ],
+        "seconds": 22.25,
+        "queries": [
+          "汽车前窗雨刷刷片与弯钩形刷臂相接",
+          "汽车前窗雨刷刷片与弯钩形刷臂相接"
+        ]
+      },
+      {
+        "arm": "routed",
+        "id": "P42",
+        "base": 1,
+        "ranks": [
+          [
+            null,
+            null
+          ],
+          [
+            2,
+            2
+          ]
+        ],
+        "rejected": [
+          "degenerate",
+          ""
+        ],
+        "read": false,
+        "top5": true,
+        "tokens": [
+          1977,
+          52
+        ],
+        "seconds": 3.9,
+        "queries": [
+          "手机自拍杆自拍杆自拍杆自拍杆自拍杆自拍杆自拍杆自拍杆自拍杆自拍杆自拍杆自拍杆自拍杆自拍杆自拍杆自拍",
+          "手机自拍杆"
+        ]
+      },
+      {
+        "arm": "routed",
+        "id": "P83",
+        "base": 1,
+        "ranks": [
+          [
+            1,
+            1
+          ],
+          [
+            null,
+            null
+          ]
+        ],
+        "rejected": [
+          "",
+          "no-new-tokens"
+        ],
+        "read": true,
+        "top5": true,
+        "tokens": [
+          2245,
+          44
+        ],
+        "seconds": 7.57,
+        "queries": [
+          "无线接入设备，电脑连上后未登录，浏览器输入网站地址，设备跳转至认证页",
+          "无线接入设备，电脑连上后未登录，浏览器输入网站地址，设备跳转至认证页"
+        ]
+      },
+      {
+        "arm": "search",
+        "id": "P17",
+        "base": 10,
+        "ranks": [
+          [
+            10,
+            10
+          ],
+          [
+            null,
+            null
+          ]
+        ],
+        "rejected": [
+          "",
+          "no-new-tokens"
+        ],
+        "read": false,
+        "top5": false,
+        "tokens": [
+          920,
+          50
+        ],
+        "seconds": 11.79,
+        "queries": [
+          "汽车前窗雨刷刷片与弯钩形刷臂相接，可挠爪卡住弯曲处，盖子合上后两侧内壁小凸起挡住爪张开。",
+          "刷片与弯钩形刷臂相接"
+        ]
+      },
+      {
+        "arm": "search",
+        "id": "P42",
+        "base": 1,
+        "ranks": [
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            2
+          ]
+        ],
+        "rejected": [
+          "",
+          ""
+        ],
+        "read": true,
+        "top5": true,
+        "tokens": [
+          784,
+          58
+        ],
+        "seconds": 7.84,
+        "queries": [
+          "自拍杆、拍照杆、手机配件、手持装置、相机辅助、手持相机、拍照工具、手持设备、相机辅助装置",
+          "一体式自拍装置、夹持装置、伸缩杆、载物台、夹紧机构、连接臂、固定臂、运动臂"
+        ]
+      },
+      {
+        "arm": "search",
+        "id": "P83",
+        "base": 1,
+        "ranks": [
+          [
+            3,
+            3
+          ],
+          [
+            2,
+            2
+          ]
+        ],
+        "rejected": [
+          "",
+          ""
+        ],
+        "read": true,
+        "top5": true,
+        "tokens": [
+          750,
+          14
+        ],
+        "seconds": 4.72,
+        "queries": [
+          "无线接入设备，跳转响应，认证页",
+          "Portal强制认证方法"
+        ]
+      }
+    ],
+    "hist": [
+      {
+        "id": "P17",
+        "date": "2011-01-12",
+        "cutoff": "2014-12-31",
+        "count": 19,
+        "ranks": {
+          "raw": 9,
+          "plain": 5,
+          "routed": 4,
+          "search": 9
+        }
+      },
+      {
+        "id": "P17",
+        "date": "2011-01-12",
+        "cutoff": "2015-12-31",
+        "count": 26,
+        "ranks": {
+          "raw": 10,
+          "plain": 5,
+          "routed": 4,
+          "search": 10
+        }
+      },
+      {
+        "id": "P17",
+        "date": "2011-01-12",
+        "cutoff": "2017-12-31",
+        "count": 34,
+        "ranks": {
+          "raw": 10,
+          "plain": 5,
+          "routed": 4,
+          "search": 10
+        }
+      },
+      {
+        "id": "P17",
+        "date": "2011-01-12",
+        "cutoff": "2019-12-31",
+        "count": 38,
+        "ranks": {
+          "raw": 9,
+          "plain": 4,
+          "routed": 4,
+          "search": 10
+        }
+      },
+      {
+        "id": "P17",
+        "date": "2011-01-12",
+        "cutoff": "all",
+        "count": 47,
+        "ranks": {
+          "raw": 8,
+          "plain": 6,
+          "routed": 7,
+          "search": 11
+        }
+      },
+      {
+        "id": "P42",
+        "date": "2015-01-21",
+        "cutoff": "2014-12-31",
+        "count": 19,
+        "ranks": null
+      },
+      {
+        "id": "P42",
+        "date": "2015-01-21",
+        "cutoff": "2015-12-31",
+        "count": 26,
+        "ranks": {
+          "raw": 1,
+          "plain": 2,
+          "search": 1
+        }
+      },
+      {
+        "id": "P42",
+        "date": "2015-01-21",
+        "cutoff": "2017-12-31",
+        "count": 34,
+        "ranks": {
+          "raw": 6,
+          "plain": 3,
+          "search": 3
+        }
+      },
+      {
+        "id": "P42",
+        "date": "2015-01-21",
+        "cutoff": "2019-12-31",
+        "count": 38,
+        "ranks": {
+          "raw": 6,
+          "plain": 3,
+          "search": 3
+        }
+      },
+      {
+        "id": "P42",
+        "date": "2015-01-21",
+        "cutoff": "all",
+        "count": 47,
+        "ranks": {
+          "raw": 6,
+          "plain": 4,
+          "search": 3
+        }
+      },
+      {
+        "id": "P83",
+        "date": "2008-08-20",
+        "cutoff": "2014-12-31",
+        "count": 19,
+        "ranks": {
+          "raw": 1,
+          "plain": 1,
+          "routed": 1,
+          "search": 3
+        }
+      },
+      {
+        "id": "P83",
+        "date": "2008-08-20",
+        "cutoff": "2015-12-31",
+        "count": 26,
+        "ranks": {
+          "raw": 1,
+          "plain": 1,
+          "routed": 1,
+          "search": 3
+        }
+      },
+      {
+        "id": "P83",
+        "date": "2008-08-20",
+        "cutoff": "2017-12-31",
+        "count": 34,
+        "ranks": {
+          "raw": 1,
+          "plain": 1,
+          "routed": 1,
+          "search": 4
+        }
+      },
+      {
+        "id": "P83",
+        "date": "2008-08-20",
+        "cutoff": "2019-12-31",
+        "count": 38,
+        "ranks": {
+          "raw": 1,
+          "plain": 1,
+          "routed": 1,
+          "search": 4
+        }
+      },
+      {
+        "id": "P83",
+        "date": "2008-08-20",
+        "cutoff": "all",
+        "count": 47,
+        "ranks": {
+          "raw": 2,
+          "plain": 1,
+          "routed": 2,
+          "search": 5
+        }
+      }
+    ]
+  },
+  "5": {
+    "locks": [
+      "7d7be2bb51310a4e04bc4ab965ab18ad0a04c074ee10e75dab651cd77cb8a209",
+      "b0c7adddbf28e70dc494c575848f9fbd17f3850a203a3255296a644827278d5f",
+      "bd28240af93f6fab297c1bb1f66e199e86d2189d662eb40b15e27f16724446c0"
+    ],
+    "manifest": {
+      "2014-12-31": {
+        "count": 19,
+        "claims": 288,
+        "corpus": "f87bc978a9198e3a9311f218fbf38e356e3fd6a2649da228a5724edea0c0db83"
+      },
+      "2015-12-31": {
+        "count": 26,
+        "claims": 341,
+        "corpus": "cac58d5cd2c692976c938b72e0a4f04c3d43d4e03dfbe06f7ac2d1d1917108c6"
+      },
+      "2017-12-31": {
+        "count": 34,
+        "claims": 398,
+        "corpus": "66cec15a8ab428aa41ad078d533f24bd8c7cfd1f67a9e31e6ea0a3c7eddb0850"
+      },
+      "2019-12-31": {
+        "count": 38,
+        "claims": 447,
+        "corpus": "381ffad9cc9a05243db2248a798b82a91c826c0d69861332b3430179f43263e0"
+      },
+      "all": {
+        "count": 47,
+        "claims": 538,
+        "corpus": "7059f7492d570dab6e2a91371109aa49c405c39d3d84d4dfba098763e7b4da90"
+      }
+    },
+    "rows": [
+      {
+        "arm": "plain",
+        "id": "P17",
+        "base": 10,
+        "ranks": [
+          [
+            5,
+            5
+          ],
+          [
+            null,
+            null
+          ]
+        ],
+        "rejected": [
+          "",
+          "no-new-tokens"
+        ],
+        "read": true,
+        "top5": true,
+        "tokens": [
+          580,
+          46
+        ],
+        "seconds": 6.37,
+        "queries": [
+          "汽车前窗雨刷刷片、弯钩形刷臂、可挠爪、盖子、凸起",
+          "汽车前窗雨刷刷片、弯钩形刷臂、可挠爪、盖子、凸起"
+        ]
+      },
+      {
+        "arm": "plain",
+        "id": "P42",
+        "base": 1,
+        "ranks": [
+          [
+            2,
+            2
+          ],
+          [
+            3,
+            3
+          ]
+        ],
+        "rejected": [
+          "",
+          ""
+        ],
+        "read": true,
+        "top5": true,
+        "tokens": [
+          468,
+          59
+        ],
+        "seconds": 5.43,
+        "queries": [
+          "自拍杆、手机配件、伸缩杆、摄影工具、智能配件、手持设备、电子附件、光学伸缩",
+          "自拍杆、伸缩杆、夹持装置、载物台、夹紧机构、拍摄设备、夹持钳、转轴、无线遥控组件"
+        ]
+      },
+      {
+        "arm": "plain",
+        "id": "P83",
+        "base": 1,
+        "ranks": [
+          [
+            1,
+            1
+          ],
+          [
+            null,
+            null
+          ]
+        ],
+        "rejected": [
+          "",
+          "no-new-tokens"
+        ],
+        "read": true,
+        "top5": true,
+        "tokens": [
+          463,
+          30
+        ],
+        "seconds": 4.32,
+        "queries": [
+          "无线接入设备、浏览器、网站地址、跳转响应、认证页",
+          "无线接入设备、浏览器、网站地址、跳转响应、认证页"
+        ]
+      },
+      {
+        "arm": "routed",
+        "id": "P17",
+        "base": 10,
+        "ranks": [
+          [
+            4,
+            4
+          ],
+          [
+            null,
+            null
+          ]
+        ],
+        "rejected": [
+          "",
+          "no-new-tokens"
+        ],
+        "read": true,
+        "top5": true,
+        "tokens": [
+          2369,
+          30
+        ],
+        "seconds": 16.77,
+        "queries": [
+          "汽车前窗雨刷刷片与弯钩形刷臂相接",
+          "汽车前窗雨刷刷片与弯钩形刷臂相接"
+        ]
+      },
+      {
+        "arm": "routed",
+        "id": "P42",
+        "base": 1,
+        "ranks": [
+          [
+            null,
+            null
+          ],
+          [
+            2,
+            2
+          ]
+        ],
+        "rejected": [
+          "degenerate",
+          ""
+        ],
+        "read": false,
+        "top5": true,
+        "tokens": [
+          1977,
+          52
+        ],
+        "seconds": 2.31,
+        "queries": [
+          "手机自拍杆自拍杆自拍杆自拍杆自拍杆自拍杆自拍杆自拍杆自拍杆自拍杆自拍杆自拍杆自拍杆自拍杆自拍杆自拍",
+          "手机自拍杆"
+        ]
+      },
+      {
+        "arm": "routed",
+        "id": "P83",
+        "base": 1,
+        "ranks": [
+          [
+            1,
+            1
+          ],
+          [
+            null,
+            null
+          ]
+        ],
+        "rejected": [
+          "",
+          "no-new-tokens"
+        ],
+        "read": true,
+        "top5": true,
+        "tokens": [
+          2274,
+          44
+        ],
+        "seconds": 5.49,
+        "queries": [
+          "无线接入设备，电脑连上后未登录，浏览器输入网站地址，设备跳转至认证页",
+          "无线接入设备，电脑连上后未登录，浏览器输入网站地址，设备跳转至认证页"
+        ]
+      },
+      {
+        "arm": "search",
+        "id": "P17",
+        "base": 10,
+        "ranks": [
+          [
+            10,
+            10
+          ],
+          [
+            null,
+            null
+          ]
+        ],
+        "rejected": [
+          "",
+          "no-new-tokens"
+        ],
+        "read": false,
+        "top5": false,
+        "tokens": [
+          939,
+          79
+        ],
+        "seconds": 9.61,
+        "queries": [
+          "汽车前窗雨刷刷片与弯钩形刷臂相接，可挠爪卡住弯曲处，盖子合上后两侧内壁小凸起挡住爪张开。",
+          "前窗雨刷刷片与弯钩形刷臂相接，可挠爪卡住弯曲处，盖子合上后两侧内壁小凸起挡住爪张开。"
+        ]
+      },
+      {
+        "arm": "search",
+        "id": "P42",
+        "base": 1,
+        "ranks": [
+          [
+            1,
+            1
+          ],
+          [
+            4,
+            4
+          ]
+        ],
+        "rejected": [
+          "",
+          ""
+        ],
+        "read": true,
+        "top5": true,
+        "tokens": [
+          812,
+          58
+        ],
+        "seconds": 5.69,
+        "queries": [
+          "自拍杆、拍照杆、手机配件、手持装置、相机辅助、手持相机、拍照工具、手持设备、相机辅助装置",
+          "伸缩杆、夹持装置、载物台、夹紧机构、夹持钳、转轴、无线遥控组件、遥控手柄"
+        ]
+      },
+      {
+        "arm": "search",
+        "id": "P83",
+        "base": 1,
+        "ranks": [
+          [
+            3,
+            3
+          ],
+          [
+            2,
+            2
+          ]
+        ],
+        "rejected": [
+          "",
+          ""
+        ],
+        "read": true,
+        "top5": true,
+        "tokens": [
+          795,
+          24
+        ],
+        "seconds": 4.28,
+        "queries": [
+          "无线接入设备，跳转响应，认证页",
+          "无线接入设备启用portal认证功能，跳转响应，认证页"
+        ]
+      }
+    ],
+    "hist": [
+      {
+        "id": "P17",
+        "date": "2011-01-12",
+        "cutoff": "2014-12-31",
+        "count": 19,
+        "ranks": {
+          "raw": 9,
+          "plain": 5,
+          "routed": 4,
+          "search": 9
+        }
+      },
+      {
+        "id": "P17",
+        "date": "2011-01-12",
+        "cutoff": "2015-12-31",
+        "count": 26,
+        "ranks": {
+          "raw": 10,
+          "plain": 5,
+          "routed": 4,
+          "search": 10
+        }
+      },
+      {
+        "id": "P17",
+        "date": "2011-01-12",
+        "cutoff": "2017-12-31",
+        "count": 34,
+        "ranks": {
+          "raw": 10,
+          "plain": 5,
+          "routed": 4,
+          "search": 10
+        }
+      },
+      {
+        "id": "P17",
+        "date": "2011-01-12",
+        "cutoff": "2019-12-31",
+        "count": 38,
+        "ranks": {
+          "raw": 9,
+          "plain": 4,
+          "routed": 4,
+          "search": 10
+        }
+      },
+      {
+        "id": "P17",
+        "date": "2011-01-12",
+        "cutoff": "all",
+        "count": 47,
+        "ranks": {
+          "raw": 8,
+          "plain": 6,
+          "routed": 7,
+          "search": 11
+        }
+      },
+      {
+        "id": "P42",
+        "date": "2015-01-21",
+        "cutoff": "2014-12-31",
+        "count": 19,
+        "ranks": null
+      },
+      {
+        "id": "P42",
+        "date": "2015-01-21",
+        "cutoff": "2015-12-31",
+        "count": 26,
+        "ranks": {
+          "raw": 1,
+          "plain": 2,
+          "search": 1
+        }
+      },
+      {
+        "id": "P42",
+        "date": "2015-01-21",
+        "cutoff": "2017-12-31",
+        "count": 34,
+        "ranks": {
+          "raw": 6,
+          "plain": 3,
+          "search": 3
+        }
+      },
+      {
+        "id": "P42",
+        "date": "2015-01-21",
+        "cutoff": "2019-12-31",
+        "count": 38,
+        "ranks": {
+          "raw": 6,
+          "plain": 3,
+          "search": 3
+        }
+      },
+      {
+        "id": "P42",
+        "date": "2015-01-21",
+        "cutoff": "all",
+        "count": 47,
+        "ranks": {
+          "raw": 6,
+          "plain": 4,
+          "search": 3
+        }
+      },
+      {
+        "id": "P83",
+        "date": "2008-08-20",
+        "cutoff": "2014-12-31",
+        "count": 19,
+        "ranks": {
+          "raw": 1,
+          "plain": 1,
+          "routed": 1,
+          "search": 3
+        }
+      },
+      {
+        "id": "P83",
+        "date": "2008-08-20",
+        "cutoff": "2015-12-31",
+        "count": 26,
+        "ranks": {
+          "raw": 1,
+          "plain": 1,
+          "routed": 1,
+          "search": 3
+        }
+      },
+      {
+        "id": "P83",
+        "date": "2008-08-20",
+        "cutoff": "2017-12-31",
+        "count": 34,
+        "ranks": {
+          "raw": 1,
+          "plain": 1,
+          "routed": 1,
+          "search": 4
+        }
+      },
+      {
+        "id": "P83",
+        "date": "2008-08-20",
+        "cutoff": "2019-12-31",
+        "count": 38,
+        "ranks": {
+          "raw": 1,
+          "plain": 1,
+          "routed": 1,
+          "search": 4
+        }
+      },
+      {
+        "id": "P83",
+        "date": "2008-08-20",
+        "cutoff": "all",
+        "count": 47,
+        "ranks": {
+          "raw": 2,
+          "plain": 1,
+          "routed": 2,
+          "search": 5
+        }
+      }
+    ]
+  }
+}

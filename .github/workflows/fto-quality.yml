@@ -18,6 +18,7 @@ jobs:
       - name: Blind evaluation controls
         run: |
           python eval/test_case_search.py
+          python eval/check_timeline.py
           python eval/test_blind.py
           python eval/test_sealed.py
           python eval/replay.py
