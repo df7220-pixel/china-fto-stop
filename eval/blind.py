@@ -68,9 +68,10 @@ def prompts():
     return [common,common+'\n'+skill,common+'\n'+skill+'\n'+extra]
 
 
-def run(model,seed):
+def run(model,seed,transfer=False):
     from llama_cpp import Llama
-    cases=make(seed)
+    from transfer_set import panel
+    cases=panel(seed) if transfer else make(seed)
     inputs=prompts()
     llm=Llama(model_path=model,n_ctx=12288,n_threads=4,n_threads_batch=4,n_batch=512,verbose=False)
     def tokens(s):
@@ -80,7 +81,7 @@ def run(model,seed):
     order=list(range(3))
     random.Random(seed+1).shuffle(order)
     results={}
-    report=dict(seed=seed,questions=digest(cases),order=order,arms=results)
+    report=dict(transfer=transfer,seed=seed,questions=digest(cases),order=order,arms=results)
     for i in order:
         llm.reset()
         prefix=tokens('<|im_start|>system\n'+inputs[i]+'<|im_end|>\n')
@@ -105,9 +106,14 @@ def run(model,seed):
         a['logical_input']=a['prefix']*len(rows)+sum(r['tokens'] for r in rows)
         a['processed_input']=a['prefix']+sum(r['tokens'] for r in rows)
         a['total_s']=round(a['prefix_s']+sum(r['seconds'] for r in rows),2)
+        if transfer:
+            by_key={(c[0],c[1]):r['choice']==c[3] for c,r in zip(cases,rows)}
+            groups={c[0][:-1] for c in cases}
+            a['stable_correct']=sum(all(by_key[g+s,i] for s in '02') for g in groups for i in range(2))
+            a['robust_family']=sum(all(by_key[g+s,i] for s in '02' for i in range(2)) for g in groups)
         print('RESULT',name,{k:v for k,v in a.items() if k not in ['rows','prompt_hash']})
     Path('blind-results.json').write_text(json.dumps(report,indent=2))
 
 
 if __name__=='__main__':
-    run(sys.argv[1],int(sys.argv[2]) if len(sys.argv)>2 else secrets.randbits(48))
+    run(sys.argv[1],int(sys.argv[2]) if len(sys.argv)>2 and sys.argv[2].isdigit() else secrets.randbits(48),'--transfer' in sys.argv)

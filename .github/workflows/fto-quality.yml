@@ -15,6 +15,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - name: Blind evaluation controls
+        run: python eval/test_blind.py
       - name: Stop gate and retrieval tests
         run: |
           python scripts/test_regression.py
@@ -157,7 +159,7 @@ jobs:
           retention-days: 14
 
   paired-pilot:
-    if: contains(github.event.head_commit.message, '[blind-pilot]')
+    if: contains(github.event.head_commit.message, '[blind-pilot]') || contains(github.event.head_commit.message, '[blind-transfer]')
     runs-on: ubuntu-latest
     timeout-minutes: 24
     permissions:
@@ -174,7 +176,7 @@ jobs:
           python eval/model.py
           python -m pip install --only-binary=:all: llama-cpp-python --extra-index-url https://abetlen.github.io/llama-cpp-python/whl/cpu
       - name: Compare three prompts
-        run: python eval/blind.py model.gguf
+        run: python eval/blind.py model.gguf ${{ contains(github.event.head_commit.message, '[blind-transfer]') && '--transfer' || '' }}
       - uses: actions/upload-artifact@v4
         with:
           name: paired-pilot-${{ github.run_id }}
