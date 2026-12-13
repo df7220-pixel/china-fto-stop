@@ -422,5 +422,6 @@ jobs:
         with:
           python-version: '3.12'
       - run: python eval/model.py
-      - run: python -m pip install --only-binary=:all: llama-cpp-python==0.3.38 --extra-index-url https://abetlen.github.io/llama-cpp-python/whl/cpu
+      - run: |
+          python -m pip install --only-binary=:all: llama-cpp-python==0.3.38 --extra-index-url https://abetlen.github.io/llama-cpp-python/whl/cpu
       - run: python eval/unseen.py
