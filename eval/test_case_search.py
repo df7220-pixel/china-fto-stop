@@ -1,6 +1,8 @@
 import unittest,json
 from case_search import reject,ROOT,plan,Reader
-from patent_reader import catalog
+from patent_reader import catalog,offline
+from tempfile import TemporaryDirectory
+from pathlib import Path
 
 
 class Tests(unittest.TestCase):
@@ -31,6 +33,23 @@ class Tests(unittest.TestCase):
         self.assertIn('示例',calls[1])
         for d in docs:
             self.assertNotIn(d['publication_id'],calls[1])
+
+    def test_offline(self):
+        with TemporaryDirectory() as folder:
+            path=Path(folder)/'sample.jsonl'
+            d=dict(publication_id='CN1234567U',title='夹子',source='模拟',country='CN',
+                   patent_type='utility_model',source_ref='本地档案',
+                   claims=[dict(number='1',locator='P3',text='活动支臂与底座铰接')])
+            path.write_text(json.dumps(d))
+            reader=Reader(offline(path))
+            h=reader.search('支臂')[0]['handle']
+            self.assertEqual(reader.read(h)['rows'][0]['locator'],'P3')
+            with self.assertRaises(ValueError):
+                reader.read(h,2)
+            d['claims']*=2
+            path.write_text(json.dumps(d))
+            with self.assertRaises(ValueError):
+                offline(path)
 
     def test_cards(self):
         for text in json.loads((ROOT/'eval/products.json').read_text()).values():

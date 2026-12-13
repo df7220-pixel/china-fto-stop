@@ -1,7 +1,7 @@
 """Claim search and selective read API over a mixed verified CN snapshot."""
 import json,re,time,hashlib
 from pathlib import Path
-from free_patent_search import rank
+from free_patent_search import rank,load
 
 ROOT=Path(__file__).resolve().parents[1]
 DATA=ROOT/'quality'
@@ -54,6 +54,20 @@ def fetch(cache):
     return docs
 
 
+def offline(path):
+    """Use the project JSONL format without contacting any provider."""
+    docs,excluded,unknown=load(path)
+    if not docs or excluded or unknown:
+        raise ValueError('supply a nonempty, prefiltered CN technical corpus')
+    for d in docs:
+        claims=d.get('claims',[])
+        if not claims or len({r['number'] for r in claims})!=len(claims):
+            raise ValueError('unique numbered claims required for every document')
+        d['claims']=[dict(label='权项'+r['number'],text=r['text'],locator=r['locator']) for r in claims]
+        d.setdefault('title','')
+    return docs
+
+
 class Reader:
     def __init__(self,docs):
         self.docs=docs
@@ -89,12 +103,13 @@ if __name__=='__main__':
     import argparse
     p=argparse.ArgumentParser()
     p.add_argument('query')
+    p.add_argument('--corpus',help='offline JSONL with numbered claims')
     p.add_argument('--cache',default='.cn-cache')
     p.add_argument('--rank',type=int,default=1)
     p.add_argument('--start',type=int,default=1)
     p.add_argument('--count',type=int,default=1)
     a=p.parse_args()
-    reader=Reader(fetch(a.cache))
+    reader=Reader(offline(a.corpus) if a.corpus else fetch(a.cache))
     hits=reader.search(a.query,10)
     if not 1<=a.rank<=len(hits):
         p.error('no such rank')
