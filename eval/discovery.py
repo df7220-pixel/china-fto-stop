@@ -13,7 +13,7 @@ def check(pid):
     time.sleep(1)
     try:
         d=document(pid)
-        day=iso(d['publication_date'])
+        day=iso(d['publication_date']).isoformat()
         if day>'2015-12-31':
             return dict(status='late',day=day)
         rows=[r for r in d['rows'] if r['label'].startswith('权项')]
@@ -28,6 +28,8 @@ def main():
     ranked={k:[p for p in ids if records[p]['status']=='ok'] for k,ids in lists.items()}
     Path('verified.json').write_text(json.dumps(dict(records=records,ranked=ranked),indent=2))
     print('LOCK',digest(ranked))
+    if not any(r['status']=='ok' for r in records.values()):
+        raise RuntimeError('No readable in-window records')
     keys=json.loads(Path('eval/case-key.json').read_text())
     for k,ids in lists.items():
         target=keys[k]['target']
