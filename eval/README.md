@@ -1,5 +1,7 @@
 # 同模型、同题面、同预算的对照评测
 
+[Lite++ 二十案等查询预算对照](equal-report.md)
+
 [Lite+ 四组新案盲测与排序复算](four-report.md)
 
 [三组 P0 回归与精简版使用说明](trio-report.md)
