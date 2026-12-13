@@ -50,6 +50,8 @@ jobs:
         run: python scripts/test_active.py
       - name: Independent premise checks
         run: python scripts/test_premise.py
+      - name: Claim dependencies and evidence gaps
+        run: python scripts/test_claim_gap.py
       - name: Report
         if: always()
         run: |
