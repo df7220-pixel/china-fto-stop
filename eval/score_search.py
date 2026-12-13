@@ -25,7 +25,10 @@ def grade(files,day=None):
         snap=frozen['timeline'][day]
         assert snap['count']==len(ids) and data[0]['corpus']==snap['corpus']
         counts=(len(ids),snap['claims'])
+    assert len({a['width'] for a in data})==1
     for a in data:
+        width=a['width']
+        assert width in (3,5)
         assert a.get('cutoff')==day
         assert set(key)==set(a['batch'])==set(products)
         assert a['products']==digest(products) and (a['count'],a['claims'])==counts
@@ -44,9 +47,9 @@ def grade(files,day=None):
                 p=position(order,target)
                 end=sum(s>=r['scores'][p-1] for s in r['scores']) if p else None
                 ranks.append([p,end])
-            assert [x[0] for x in b['runs'][0]['read']]==b['runs'][0]['ranking'][:3]
+            assert [x[0] for x in b['runs'][0]['read']]==b['runs'][0]['ranking'][:width]
             print('RESULT',json.dumps(dict(arm=a['arm'],id=k,base=position(b['baseline'],target),
-                  ranks=ranks,rejected=[r['rejected'] for r in b['runs']],read=target in b['runs'][0]['ranking'][:3],
+                  ranks=ranks,rejected=[r['rejected'] for r in b['runs']],read=target in [x[0] for x in b['runs'][0]['read']],
                   top5=any(end and end<=5 for _,end in ranks),
                   tokens=[sum(c[m] for c in b['costs']) for m in ('prompt_tokens','completion_tokens')],
                   seconds=round(sum(c['seconds'] for c in b['costs']),2),

@@ -309,11 +309,11 @@ jobs:
       - name: Verify mixed claims
         run: python eval/timeline.py freeze .cn-cache
       - name: Product only
-        run: python eval/case_search.py plain .cn-cache 2015-12-31
+        run: python eval/case_search.py plain .cn-cache 2015-12-31 ${{ contains(github.event.head_commit.message, '[wide]') && '5' || '3' }}
       - name: Same products with Skill
-        run: python eval/case_search.py routed .cn-cache 2015-12-31
+        run: python eval/case_search.py routed .cn-cache 2015-12-31 ${{ contains(github.event.head_commit.message, '[wide]') && '5' || '3' }}
       - name: Search-only instructions
-        run: python eval/case_search.py search .cn-cache 2015-12-31
+        run: python eval/case_search.py search .cn-cache 2015-12-31 ${{ contains(github.event.head_commit.message, '[wide]') && '5' || '3' }}
       - run: python eval/timeline.py rank .cn-cache
       - uses: actions/upload-artifact@v4
         with:

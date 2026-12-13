@@ -51,6 +51,21 @@ class Tests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 offline(path)
 
+    def test_context_budget(self):
+        docs=catalog()
+        for d in docs:
+            d['claims']=[dict(label='权项1',text='◇'*150)]
+        for width in (3,5):
+            calls=[]
+            def ask(q):
+                calls.append(q)
+                return '刮水器'
+            rows=plan(Reader(docs),'雨刷',ask,width)
+            self.assertEqual(len(rows[0]['read']),width)
+            self.assertEqual(calls[1].count('◇'),300)
+        with self.assertRaises(ValueError):
+            plan(Reader(docs),'雨刷',ask,4)
+
     def test_cutoff(self):
         records=[dict(publication_date=d) for d in ('2015-12-30','2015-12-31','2016-01-01')]
         self.assertEqual(as_of(records,'2015-12-31'),records[:2])

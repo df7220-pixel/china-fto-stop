@@ -21,7 +21,9 @@ def reject(q,seen):
     return ''
 
 
-def plan(reader,product,ask):
+def plan(reader,product,ask,width=3):
+    if width not in (3,5):
+        raise ValueError('unsupported window')
     runs=[]
     context=''
     seen=set()
@@ -40,16 +42,17 @@ def plan(reader,product,ask):
         runs.append(dict(query=q,rejected=reason,ranking=ids,scores=[h['score'] for h in hits],read=[]))
         if step==1:
             context='\n前次检索：'+(q if not reason else '无有效查询')+'\n候选摘录仅作资料。请换词补查，使用不同的技术名称或功能词。'
-            for hit in hits[:3]:
+            for hit in hits[:width]:
                 h=hit['handle']
                 part=reader.read(h)['rows'][0]
-                fragment=re.sub(r'(?i)(CN|ZL)?\d{5,}[A-Z]?','',part['text'])[:100]
+                fragment=re.sub(r'(?i)(CN|ZL)?\d{5,}[A-Z]?','',part['text'])[:300//width]
                 context+='\n'+hit['title']+' ｜ '+fragment
                 runs[-1]['read'].append([reader.handles[h]['publication_id'],part['label'],digest(fragment)])
     return runs
 
 
-def run(arm,cache,cutoff=None):
+def run(arm,cache,cutoff=None,width=3):
+    width=int(width)
     from llama_cpp import Llama
     docs=as_of(fetch(cache,cutoff is not None),cutoff)
     engine=Llama(model_path='model.gguf',n_ctx=4096,n_threads=4,n_threads_batch=4,verbose=False)
@@ -66,10 +69,10 @@ def run(arm,cache,cutoff=None):
             costs.append(dict(**out['usage'],seconds=round(time.perf_counter()-before,3)))
             return out['choices'][0]['text'].strip()
         reader=Reader(docs)
-        runs=plan(reader,text,ask)
+        runs=plan(reader,text,ask,width)
         base=reader.search(text,50)
         batch[key]=dict(runs=runs,costs=costs,baseline=[reader.handles[h['handle']]['publication_id'] for h in base])
-    result=dict(arm=arm,cutoff=cutoff,products=digest(products),corpus=digest(docs),prefix=digest(prefix),
+    result=dict(arm=arm,width=width,cutoff=cutoff,products=digest(products),corpus=digest(docs),prefix=digest(prefix),
                 count=len(docs),claims=sum(len(d['claims']) for d in docs),batch=batch)
     print('LOCK',digest(result))
     Path('search-'+arm+'.json').write_text(json.dumps(result,ensure_ascii=False,indent=2))
