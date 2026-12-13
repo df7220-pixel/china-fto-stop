@@ -8,6 +8,7 @@ for pid in dict.fromkeys(p for row in records for p in row['d'][row['a'][0]][0] 
     try:
         result=grant(pid)
     except Exception as e:
+        errors.append(pid)
         result='error-'+type(e).__name__
     print('VER',pid,result,flush=True)
 

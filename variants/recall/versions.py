@@ -15,13 +15,36 @@ def page(pid):
     application=re.sub('[^0-9X]','',get('applicationNumber').upper())
     if len(application)<8:
         raise ValueError('application')
-    links=list(dict.fromkeys(m.group(1) for a in d.select('a[href]') if (m:=re.search(r'/patent/(CN\d+[BC])/',a['href'])) and m.group(1)[:-1]==pid[:-1]))
+    links=related(d)
     return application,links,bool(d.select_one('.claim-text'))
 
+def related(d):
+    # Only bibliographic version links. Citations are never evidence of identity.
+    links=[]
+    for a in d.select('[itemprop="directAssociations"] a[href]'):
+        m=re.search(r'/patent/(CN[0-9]+[ABC])(?:/|$)',a['href'])
+        if m and m[1] not in links:
+            links.append(m[1])
+    return links
+
+def same_application(left,right):
+    def split(v):
+        if not re.fullmatch(r'(?:[0-9]{8}|[0-9]{12})[0-9X]?',v):
+            raise ValueError('malformed application number')
+        n=8 if len(v)<=9 else 12
+        return v[:n],v[n:]
+    a,x=split(left)
+    b,y=split(right)
+    return a==b and (not x or not y or x==y)
+
 def grant(pid):
+    if not re.fullmatch(r'CN[0-9]+A',pid):
+        raise ValueError('expected CN application publication')
     app,links,_=page(pid)
     for candidate in links:
-        other,_,claims=page(candidate)
-        if app==other and claims:
+        if not candidate.endswith(('B','C')):
+            continue
+        other,reverse,claims=page(candidate)
+        if pid in reverse and same_application(app,other) and claims:
             return candidate
     return None
