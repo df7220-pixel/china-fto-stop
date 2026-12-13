@@ -1,5 +1,7 @@
 # 同模型、同题面、同预算的对照评测
 
+[Recall 01 检索前辨析与版本归并](recall-report.md)
+
 [Lite+++ 二十案五组新样本测评](five-report.md)
 
 [Lite++ 二十案等查询预算对照](equal-report.md)

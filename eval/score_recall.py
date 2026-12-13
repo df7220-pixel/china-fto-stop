@@ -50,3 +50,17 @@ if __name__=='__main__':
                 sum(c[1]['total_tokens'] for c in calls),round(10000*sum(c[2] for c in calls)),sum(r['d'][q][1] for q in qs)])
     with (root/'compare3b.csv').open() as f:
         assert list(csv.reader(f))[1:]==[[str(x) for x in r] for r in output]
+
+    mapping=read('version-map.json')
+    records=read('recall-results.json')
+    assert set(mapping)=={p for r in records for p in r['d'][r['a'][0]][0] if p.endswith('A')}
+    for p,v in mapping.items():
+        if v['grant']:
+            assert v['a'][2] and v['b'][2] and v['a'][0] and v['a'][0]==v['b'][0]
+            assert v['a'][1]==v['grant'] and p[:-1]==v['grant'][:-1]
+    matches=[]
+    for i,r in enumerate(records):
+        ids=r['d'][r['a'][0]][0]
+        if any(x==keys[i][1] or mapping.get(x,{}).get('grant')==keys[i][1] for x in ids):
+            matches.append(i+1)
+    assert matches==[1,2,9,11,12]
