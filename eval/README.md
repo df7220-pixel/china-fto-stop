@@ -1,5 +1,7 @@
 # 同模型、同题面、同预算的对照评测
 
+[三组 P0 回归与精简版使用说明](trio-report.md)
+
 [四案冻结盲测 01 · 成功率、Token 与耗时](unseen-report.md)
 
 [结构关系优先与原文阅读成本](relations.md)
