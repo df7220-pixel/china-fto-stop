@@ -54,6 +54,8 @@ jobs:
         run: python scripts/test_claim_gap.py
       - name: Source spans and claim references
         run: python scripts/test_split.py
+      - name: Feature relations and component identity
+        run: python scripts/test_feature_graph.py
       - name: Report
         if: always()
         run: |
