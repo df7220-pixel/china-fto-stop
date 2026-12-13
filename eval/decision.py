@@ -25,9 +25,18 @@ BANK=[
 # Exactly two forms. Hold choice order fixed within a twin; rerandomize labels on replay.
 def draw(rng):
     forms=[]
-    for topic,question,noise,facts,options in BANK:
+    for topic,question,_,facts,options in BANK:
         d=list(range(4)); rng.shuffle(d)
         c=list(range(4)); rng.shuffle(c)
+        # A fresh file index maps each case to a record code. No answer-bearing
+        # content is unique to the selected record, and each outcome occurs twice.
+        names=list('甲乙丙丁')
+        codes=list('辰戌申寅')
+        rng.shuffle(codes)
+        file_map='，'.join(f'{n}案归档于{code}卷' for n,code in zip(names,codes))
+        targets=list(range(4))
+        rng.shuffle(targets)
+        records={j:facts[i%2] for i,j in enumerate(targets)}
         for form in range(2):
             if form:
                 for perm in (d,c):
@@ -35,15 +44,16 @@ def draw(rng):
                     while any(a==b for a,b in zip(perm,old)):
                         rng.shuffle(perm)
             for fact in (0,1):
-                records=noise+[facts[fact]]
-                stem=question+'\n'+'\n'.join(str(i+1)+' '+records[j] for i,j in enumerate(d))
+                target=targets[fact]
+                stem=f'只审{names[target]}案。{question} 卷宗索引：{file_map}。'+'\n'+'\n'.join(
+                    str(i+1)+' '+codes[j]+'卷：'+records[j] for i,j in enumerate(d))
                 for field in ('action','source'):
                     if field=='action':
                         q=stem+'\n请选择结论。\n'+'\n'.join(LETTERS[i]+'. '+options[j] for i,j in enumerate(c))
                         ans=LETTERS[c.index(fact)]
                     else:
-                        q=stem+'\n哪一条记录直接补充题干所缺的决定性信息？A. 记录1 B. 记录2 C. 记录3 D. 记录4'
-                        ans=LETTERS[d.index(3)]
+                        q=stem+'\n哪条记录属于本案，能直接作为本题依据？A. 记录1 B. 记录2 C. 记录3 D. 记录4'
+                        ans=LETTERS[d.index(target)]
                     forms.append((topic,fact,form,field,q,ans))
     rng.shuffle(forms)
     return forms

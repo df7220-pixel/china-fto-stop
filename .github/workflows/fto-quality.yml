@@ -20,6 +20,10 @@ jobs:
           python eval/test_blind.py
           python eval/test_sealed.py
           python eval/replay.py
+      - name: Shortcut probes
+        run: |
+          python eval/first_controls.py 49072900414
+          python eval/controls.py 49072900414
       - name: Stop gate and retrieval tests
         run: |
           python scripts/test_regression.py
