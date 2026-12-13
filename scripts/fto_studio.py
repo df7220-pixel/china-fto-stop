@@ -31,7 +31,9 @@ def document(number):
     if not rows or not rows[0]["label"].startswith("权项"):
         raise ValueError("来源没有可识别的权项，需人工核对")
     title = soup.select_one("[itemprop=title]")
-    return dict(number=number, title=title.get_text(strip=True) if title else "",
+    stamp = soup.select_one('[itemprop="publicationDate"]')
+    published = (stamp.get("content") or stamp.get_text(strip=True)) if stamp else None
+    return dict(number=number, publication_date=published, title=title.get_text(strip=True) if title else "",
                 source=url, retrieved=datetime.datetime.now(datetime.timezone.utc).isoformat(),
                 rows=rows)
 

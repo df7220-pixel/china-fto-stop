@@ -1,6 +1,6 @@
 import unittest,json
 from case_search import reject,ROOT,plan,Reader
-from patent_reader import catalog,offline
+from patent_reader import catalog,offline,as_of
 from tempfile import TemporaryDirectory
 from pathlib import Path
 
@@ -50,6 +50,13 @@ class Tests(unittest.TestCase):
             path.write_text(json.dumps(d))
             with self.assertRaises(ValueError):
                 offline(path)
+
+    def test_cutoff(self):
+        records=[dict(publication_date=d) for d in ('2015-12-30','2015-12-31','2016-01-01')]
+        self.assertEqual(as_of(records,'2015-12-31'),records[:2])
+        for bad in (None,'20151231','2015-02-29',''):
+            with self.assertRaises(ValueError):
+                as_of([dict(publication_date=bad,filing_date='2000-01-01')],'2015-12-31')
 
     def test_cards(self):
         for text in json.loads((ROOT/'eval/products.json').read_text()).values():

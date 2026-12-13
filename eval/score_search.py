@@ -9,20 +9,33 @@ def position(ids,target):
     return ids.index(target)+1 if target in ids else None
 
 
-def grade(files):
+def grade(files,day=None):
     key=json.loads((ROOT/'eval/case-key.json').read_text())
     products=json.loads((ROOT/'eval/products.json').read_text())
     ids={d['publication_id'] for d in catalog()}
     data=[json.loads(Path(f).read_text()) for f in files]
     assert sorted(a['arm'] for a in data)==['plain','routed','search']
     assert len(set(a['corpus'] for a in data))==1
+    counts=(len(ids),538)
+    if day:
+        from patent_reader import iso
+        frozen=json.loads(Path('time-index.json').read_text())
+        assert set(frozen['dates'])==ids
+        ids={k for k,d in frozen['dates'].items() if iso(d)<=iso(day)}
+        snap=frozen['timeline'][day]
+        assert snap['count']==len(ids) and data[0]['corpus']==snap['corpus']
+        counts=(len(ids),snap['claims'])
     for a in data:
+        assert a.get('cutoff')==day
         assert set(key)==set(a['batch'])==set(products)
-        assert a['products']==digest(products) and a['count']==len(ids) and a['claims']==538
+        assert a['products']==digest(products) and (a['count'],a['claims'])==counts
         print('LOCK',digest(a),a['count'],a['claims'])
         for k,b in a['batch'].items():
             target=key[k]['target']
-            assert target in ids and len(b['runs'])==len(b['costs'])==2
+            assert set(b['baseline'])<=ids and len(b['runs'])==len(b['costs'])==2
+            if target not in ids:
+                print('UNAVAILABLE',k,target)
+                continue
             assert b['baseline']==data[0]['batch'][k]['baseline']
             ranks=[]
             for r in b['runs']:
@@ -41,4 +54,7 @@ def grade(files):
 
 
 if __name__=='__main__':
-    grade(sys.argv[1:])
+    if sys.argv[1]=='--as-of':
+        grade(sys.argv[3:],sys.argv[2])
+    else:
+        grade(sys.argv[1:])

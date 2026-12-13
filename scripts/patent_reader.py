@@ -24,7 +24,21 @@ def catalog():
     return [records[k] for k in sorted(records)]
 
 
-def fetch(cache):
+def iso(value):
+    from datetime import date
+    if not isinstance(value,str) or not re.fullmatch(r'[0-9]{4}-[0-9]{2}-[0-9]{2}',value):
+        raise ValueError('missing or malformed publication date')
+    return date.fromisoformat(value)
+
+
+def as_of(docs,cutoff):
+    if cutoff is None:
+        return docs
+    day=iso(cutoff)
+    return [d for d in docs if iso(d.get('publication_date'))<=day]
+
+
+def fetch(cache,dated=False):
     from fto_studio import document
     cache=Path(cache)
     cache.mkdir(parents=True,exist_ok=True)
@@ -36,13 +50,17 @@ def fetch(cache):
     for d in docs:
         pid=d['publication_id']
         path=cache/(pid+'.json')
-        if path.exists():
+        stamp=cache/(pid+'.date')
+        if path.exists() and (not dated or stamp.exists()):
             rows=json.loads(path.read_text())
         else:
             for delay in (1,4,12):
                 time.sleep(delay)
                 try:
-                    rows=[x for x in document(pid)['rows'] if x['label'].startswith('权项')]
+                    doc=document(pid)
+                    if dated:
+                        stamp.write_text(iso(doc.get('publication_date')).isoformat())
+                    rows=[x for x in doc['rows'] if x['label'].startswith('权项')]
                     break
                 except Exception:
                     if delay==12:
@@ -50,6 +68,8 @@ def fetch(cache):
         if not rows or [len(rows),digest(rows)]!=expected[pid]:
             raise ValueError('claim drift '+pid)
         path.write_text(json.dumps(rows,ensure_ascii=False))
+        if dated:
+            d['publication_date']=iso(stamp.read_text()).isoformat()
         d['claims']=rows
     return docs
 
@@ -104,12 +124,13 @@ if __name__=='__main__':
     p=argparse.ArgumentParser()
     p.add_argument('query')
     p.add_argument('--corpus',help='offline JSONL with numbered claims')
+    p.add_argument('--as-of',help='inclusive publication cutoff YYYY-MM-DD')
     p.add_argument('--cache',default='.cn-cache')
     p.add_argument('--rank',type=int,default=1)
     p.add_argument('--start',type=int,default=1)
     p.add_argument('--count',type=int,default=1)
     a=p.parse_args()
-    reader=Reader(offline(a.corpus) if a.corpus else fetch(a.cache))
+    reader=Reader(as_of(offline(a.corpus) if a.corpus else fetch(a.cache,a.as_of is not None),a.as_of))
     hits=reader.search(a.query,10)
     if not 1<=a.rank<=len(hits):
         p.error('no such rank')

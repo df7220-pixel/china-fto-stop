@@ -3,7 +3,7 @@ import sys,json,time,re
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/'scripts'))
-from patent_reader import Reader,fetch,digest
+from patent_reader import Reader,fetch,digest,as_of
 from free_patent_search import tokens
 
 TASK='仅根据产品资料，为中国专利检索写一行中文技术关键词，空格分隔，最多八个词。不要写说明、公司、人名、编号或网址。'
@@ -49,9 +49,9 @@ def plan(reader,product,ask):
     return runs
 
 
-def run(arm,cache):
+def run(arm,cache,cutoff=None):
     from llama_cpp import Llama
-    docs=fetch(cache)
+    docs=as_of(fetch(cache,cutoff is not None),cutoff)
     engine=Llama(model_path='model.gguf',n_ctx=4096,n_threads=4,n_threads_batch=4,verbose=False)
     prefix='<|im_start|>system\n'+((ROOT/ARM[arm]).read_text()+'\n' if ARM[arm] else '')+TASK+'<|im_end|>\n'
     batch={}
@@ -69,11 +69,11 @@ def run(arm,cache):
         runs=plan(reader,text,ask)
         base=reader.search(text,50)
         batch[key]=dict(runs=runs,costs=costs,baseline=[reader.handles[h['handle']]['publication_id'] for h in base])
-    result=dict(arm=arm,products=digest(products),corpus=digest(docs),prefix=digest(prefix),
+    result=dict(arm=arm,cutoff=cutoff,products=digest(products),corpus=digest(docs),prefix=digest(prefix),
                 count=len(docs),claims=sum(len(d['claims']) for d in docs),batch=batch)
     print('LOCK',digest(result))
     Path('search-'+arm+'.json').write_text(json.dumps(result,ensure_ascii=False,indent=2))
 
 
 if __name__=='__main__':
-    run(sys.argv[1],sys.argv[2])
+    run(*sys.argv[1:])

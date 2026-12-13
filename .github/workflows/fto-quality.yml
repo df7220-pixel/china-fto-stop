@@ -289,3 +289,45 @@ jobs:
         with:
           name: search-lock-${{ github.run_id }}
       - run: python eval/score_search.py search-*.json
+
+  dated-search:
+    if: contains(github.event.head_commit.message, '[dated-search]')
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Prepare model and sources
+        run: |
+          python -m pip install requests beautifulsoup4
+          python -m pip install --only-binary=:all: llama-cpp-python==0.3.38 --extra-index-url https://abetlen.github.io/llama-cpp-python/whl/cpu
+          python eval/model.py
+      - name: Verify mixed claims
+        run: python eval/timeline.py freeze .cn-cache
+      - name: Product only
+        run: python eval/case_search.py plain .cn-cache 2015-12-31
+      - name: Same products with Skill
+        run: python eval/case_search.py routed .cn-cache 2015-12-31
+      - name: Search-only instructions
+        run: python eval/case_search.py search .cn-cache 2015-12-31
+      - run: python eval/timeline.py rank .cn-cache
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dated-lock-${{ github.run_id }}
+          path: |
+            search-*.json
+            time-*.json
+  dated-reveal:
+    needs: dated-search
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: dated-lock-${{ github.run_id }}
+      - run: python eval/score_search.py --as-of 2015-12-31 search-*.json
+      - run: python eval/timeline.py reveal
