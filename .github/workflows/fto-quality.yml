@@ -17,6 +17,7 @@ jobs:
           python-version: '3.12'
       - name: Blind evaluation controls
         run: |
+          python eval/test_relations.py
           python eval/budget_curve.py
           python eval/test_pool.py
           python eval/test_case_search.py
