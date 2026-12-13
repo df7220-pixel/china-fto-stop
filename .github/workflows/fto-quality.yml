@@ -205,3 +205,42 @@ jobs:
           pattern: paired-*-${{ github.run_id }}
           path: audit-input
       - run: python eval/audit.py audit-input/*/blind-results.json
+
+  decision:
+    if: contains(github.event.head_commit.message, '[decision-run]')
+    strategy:
+      fail-fast: false
+      matrix:
+        arm: [plain, legacy, routed]
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Fixed model
+        run: |
+          python eval/model.py
+          python -m pip install --only-binary=:all: llama-cpp-python==0.3.38 --extra-index-url https://abetlen.github.io/llama-cpp-python/whl/cpu
+      - name: Independent decisions
+        run: python eval/decision.py ${{ matrix.arm }} ${{ github.run_id }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: decisions-${{ matrix.arm }}-${{ github.run_id }}
+          path: decisions.json
+  grade-decisions:
+    needs: decision
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: decisions-*-${{ github.run_id }}
+          path: grading
+      - run: python eval/decision.py audit ${{ github.run_id }} grading/*/decisions.json
