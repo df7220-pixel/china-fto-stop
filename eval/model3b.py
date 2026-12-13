@@ -1,11 +1,9 @@
-import json, urllib.request
+"""Fetch the frozen public model, without a metadata lookup for each runner."""
+import hashlib, shutil, time, urllib.request, urllib.error
 repo='Qwen/Qwen2.5-3B-Instruct-GGUF'
 name='qwen2.5-3b-instruct-q4_k_m.gguf'
-with urllib.request.urlopen('https://huggingface.co/api/models/'+repo+'?blobs=true',timeout=60) as res:
-    manifest=json.load(res)
-revision=manifest['sha']
-sha=next(x['lfs']['sha256'] for x in manifest['siblings'] if x['rfilename']==name)
-import hashlib, shutil, time, urllib.error
+revision='7dabda4d13d513e3e842b20f0d435c732f172cbe'
+sha='626b4a6678b86442240e33df819e00132d3ba7dddfe1cdc4fbb18e0a9615c62d'
 print('weights',revision,sha,flush=True)
 for delay in (0,30,90):
     time.sleep(delay)
