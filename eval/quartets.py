@@ -1,7 +1,6 @@
 """Each record and each action is correct once per four sibling questions."""
-import random,sys,json,time
-from pathlib import Path
-from decision import ARMS,prompt,choose,digest,LETTERS
+import random,sys
+from decision import LETTERS
 from controls import predict
 
 CASES=[

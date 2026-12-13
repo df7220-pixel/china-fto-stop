@@ -14,8 +14,7 @@ def verify(path,seed,arms):
             cases=gen(seed)
             answers=row['answers']
             assert digest(cases)==row['questions']
-            if row['prompt']!=digest(prompts()[ARMS.index(name)]):
-                print('prompt changed since archive',name)
+            assert row['prompt']==digest(prompts()[ARMS.index(name)])
             assert all(row[k]==v for k,v in score(cases,answers).items())
             assert all(a in LETTERS for a in answers)
             if phase=='transfer':

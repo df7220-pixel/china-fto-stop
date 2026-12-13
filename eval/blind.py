@@ -62,7 +62,7 @@ def score(cases,answers):
 
 
 def prompts():
-    skill=(ROOT/'SKILL.md').read_text()
+    skill=(ROOT/'eval/legacy-snapshot.txt').read_text()
     extra=(ROOT/'eval/candidate.md').read_text()
     common='你是专业助手。依据给定事实选择最佳答案。只回答一个大写字母。'
     return [common,common+'\n'+skill,common+'\n'+skill+'\n'+extra,common+'\n'+extra]

@@ -20,6 +20,7 @@ jobs:
           python eval/test_blind.py
           python eval/test_sealed.py
           python eval/replay.py
+          python eval/check_decisions.py
       - name: Shortcut probes
         run: |
           python eval/quartets.py controls ${{ github.run_id }}
