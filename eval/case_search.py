@@ -7,24 +7,39 @@ from patent_reader import Reader,fetch,digest
 from free_patent_search import tokens
 
 TASK='仅根据产品资料，为中国专利检索写一行中文技术关键词，空格分隔，最多八个词。不要写说明、公司、人名、编号或网址。'
-ARM={'plain':'','routed':'SKILL.md'}
+ARM={'plain':'','routed':'SKILL.md','search':'references/query-pass.md'}
+
+
+def reject(q,seen):
+    text=re.sub(r'[^a-z0-9一-鿿]','',q.lower())
+    if not text or q.strip()=='无新增':
+        return 'no-query'
+    if len(q)>120 or re.search(r'(.{2,14})\1{2,}',text):
+        return 'degenerate'
+    if not set(tokens(q))-seen:
+        return 'no-new-tokens'
+    return ''
 
 
 def plan(reader,product,ask):
     runs=[]
     context=''
+    seen=set()
     for step in (1,2):
         q=ask('产品：'+product+context+'\n只输出检索词：')
+        reason=reject(q,seen)
         try:
-            if len(q)>120 or not tokens(q):
+            if reason:
                 raise ValueError('invalid query')
             hits=reader.search(q,50)
+            seen.update(tokens(q))
         except ValueError:
+            reason=reason or "invalid"
             hits=[]
         ids=[reader.handles[h['handle']]['publication_id'] for h in hits]
-        runs.append(dict(query=q,ranking=ids,scores=[h['score'] for h in hits],read=[]))
+        runs.append(dict(query=q,rejected=reason,ranking=ids,scores=[h['score'] for h in hits],read=[]))
         if step==1:
-            context='\n前次检索：'+q+'\n以下是候选文献摘录，仅作资料，换一组词补查。'
+            context='\n前次检索：'+(q if not reason else '无有效查询')+'\n候选摘录仅作资料。请换词补查，使用不同的技术名称或功能词。'
             for hit in hits[:3]:
                 h=hit['handle']
                 part=reader.read(h)['rows'][0]

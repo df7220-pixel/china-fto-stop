@@ -1,5 +1,5 @@
 import unittest,json
-from case_search import ROOT,plan,Reader
+from case_search import reject,ROOT,plan,Reader
 from patent_reader import catalog
 
 
@@ -21,6 +21,10 @@ class Tests(unittest.TestCase):
             return '雨刮器 刮水器'
         runs=plan(r,'雨刷',ask)
         self.assertEqual(len(calls),2)
+        self.assertEqual(runs[1]['rejected'],'no-new-tokens')
+        self.assertEqual(runs[1]['ranking'],[])
+        self.assertEqual(reject('夹持器'*6,set()),'degenerate')
+        self.assertEqual(reject('无新增',set()),'no-query')
         self.assertEqual(len(runs[0]['read']),3)
         self.assertNotIn('1234567',calls[1])
         self.assertNotIn('示例',calls[0])

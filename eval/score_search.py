@@ -14,7 +14,7 @@ def grade(files):
     products=json.loads((ROOT/'eval/products.json').read_text())
     ids={d['publication_id'] for d in catalog()}
     data=[json.loads(Path(f).read_text()) for f in files]
-    assert sorted(a['arm'] for a in data)==['plain','routed']
+    assert sorted(a['arm'] for a in data)==['plain','routed','search']
     assert len(set(a['corpus'] for a in data))==1
     for a in data:
         assert set(key)==set(a['batch'])==set(products)
@@ -33,7 +33,7 @@ def grade(files):
                 ranks.append([p,end])
             assert [x[0] for x in b['runs'][0]['read']]==b['runs'][0]['ranking'][:3]
             print('RESULT',json.dumps(dict(arm=a['arm'],id=k,base=position(b['baseline'],target),
-                  ranks=ranks,read=target in b['runs'][0]['ranking'][:3],
+                  ranks=ranks,rejected=[r['rejected'] for r in b['runs']],read=target in b['runs'][0]['ranking'][:3],
                   top5=any(end and end<=5 for _,end in ranks),
                   tokens=[sum(c[m] for c in b['costs']) for m in ('prompt_tokens','completion_tokens')],
                   seconds=round(sum(c['seconds'] for c in b['costs']),2),
