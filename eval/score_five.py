@@ -23,7 +23,7 @@ def score():
         assert plus==list(dict.fromkeys([plain[0]]+schedule(card,product,raw)+[product,card]))[:3]
         plans=dict(single=plain[:1],plain=plain,plus=plus)
         for mode in ('terms','relation'):
-            plans[mode]=expand(card,product,raw,mode)
+            plans[mode]=expand(card,product,raw,mode,frozen=True)
             assert plans[mode]==variants[mode][0]
         assert set(hits)==set(q for qs in plans.values() for q in qs)
         for arm,qs in plans.items():

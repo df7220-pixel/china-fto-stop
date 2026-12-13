@@ -27,6 +27,6 @@ for i,(product,card) in enumerate(json.loads(Path('eval/five-cards.json').read_t
     variants={}
     for mode in ('terms','relation'):
         start=time.perf_counter()
-        qs=expand(card,product,calls[0][0],mode)
+        qs=expand(card,product,calls[0][0],mode,frozen=True)
         variants[mode]=[qs,round(time.perf_counter()-start,6)]
     print('TRIAL',json.dumps([i,calls,plus,dt,variants],ensure_ascii=False),flush=True)

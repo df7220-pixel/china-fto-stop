@@ -18,6 +18,7 @@ jobs:
       - name: Blind evaluation controls
         run: |
           python eval/score_unseen.py
+          python eval/test_semantic.py
           python eval/score_five.py
           python eval/score_equal.py
           python eval/test_four.py
