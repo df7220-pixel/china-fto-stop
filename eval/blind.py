@@ -1,5 +1,5 @@
 """Fixed-choice pilot. Only rendered questions reach the local model."""
-import hashlib, json, random, secrets, sys, time
+import math, os, hashlib, json, random, secrets, sys, time
 from pathlib import Path
 from collections import Counter
 
@@ -68,6 +68,12 @@ def prompts():
     return [common,common+'\n'+skill,common+'\n'+skill+'\n'+extra]
 
 
+def choose(values):
+    if len(values)!=4 or not all(map(math.isfinite,values)) or values.count(max(values))!=1:
+        raise ValueError('non-finite or tied choice scores')
+    return values.index(max(values))
+
+
 def run(model,seed,transfer=False):
     from llama_cpp import Llama
     from transfer_set import panel
@@ -83,6 +89,8 @@ def run(model,seed,transfer=False):
     results={}
     report=dict(transfer=transfer,seed=seed,questions=digest(cases),order=order,arms=results)
     for i in order:
+        if os.getenv('ARM') and ARMS[i]!=os.environ['ARM']:
+            continue
         llm.reset()
         prefix=tokens('<|im_start|>system\n'+inputs[i]+'<|im_end|>\n')
         start=time.perf_counter()
@@ -94,9 +102,10 @@ def run(model,seed,transfer=False):
             llm.n_tokens=len(prefix)
             before=time.perf_counter()
             llm.eval(ids)
-            logits=llm.scores[-1]
-            pick=max(range(4),key=lambda j:float(logits[labels[j][0]]))
-            rows.append(dict(choice=LETTERS[pick],seconds=round(time.perf_counter()-before,4),tokens=len(ids)))
+            logits=llm._ctx.get_logits()
+            values=[float(logits[t[0]]) for t in labels]
+            pick=choose(values)
+            rows.append(dict(logits=values,choice=LETTERS[pick],seconds=round(time.perf_counter()-before,4),tokens=len(ids)))
         arm=dict(prefix=len(prefix),prefix_s=round(pre,3),rows=rows,prompt_hash=digest(inputs[i]))
         results[ARMS[i]]=arm
         print('locked',ARMS[i],digest(rows),flush=True)
@@ -112,6 +121,7 @@ def run(model,seed,transfer=False):
             a['stable_correct']=sum(all(by_key[g+s,i] for s in '02') for g in groups for i in range(2))
             a['robust_family']=sum(all(by_key[g+s,i] for s in '02' for i in range(2)) for g in groups)
         print('RESULT',name,{k:v for k,v in a.items() if k not in ['rows','prompt_hash']})
+        print('AUDIT',seed,report['questions'],name,''.join(r['choice'] for r in rows),a['prompt_hash'])
     Path('blind-results.json').write_text(json.dumps(report,indent=2))
 
 

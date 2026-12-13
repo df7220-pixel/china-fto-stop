@@ -1,10 +1,16 @@
 import unittest
 from collections import Counter
-from blind import score,make,LETTERS
+from blind import choose,score,make,LETTERS
 from transfer_set import panel
 
 
 class Controls(unittest.TestCase):
+    def test_logits(self):
+        self.assertEqual(choose([0,-1,2,1]),2)
+        for v in ([0]*4,[1,1,0,0],[1,2,3,float('nan')]):
+            with self.assertRaises(ValueError):
+                choose(v)
+
     def test_many_forms(self):
         for seed in range(100):
             for build,n in [(make,24),(panel,32)]:

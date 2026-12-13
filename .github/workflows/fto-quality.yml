@@ -159,7 +159,14 @@ jobs:
           retention-days: 14
 
   paired-pilot:
-    if: contains(github.event.head_commit.message, '[blind-pilot]') || contains(github.event.head_commit.message, '[blind-transfer]')
+    if: contains(github.event.head_commit.message, '[paired-run]')
+    strategy:
+      fail-fast: false
+      matrix:
+        arm: [plain, skill, candidate]
+        panel: [development, transfer]
+    env:
+      ARM: ${{ matrix.arm }}
     runs-on: ubuntu-latest
     timeout-minutes: 24
     permissions:
@@ -176,8 +183,8 @@ jobs:
           python eval/model.py
           python -m pip install --only-binary=:all: llama-cpp-python --extra-index-url https://abetlen.github.io/llama-cpp-python/whl/cpu
       - name: Compare three prompts
-        run: python eval/blind.py model.gguf ${{ contains(github.event.head_commit.message, '[blind-transfer]') && '--transfer' || '' }}
+        run: python eval/blind.py model.gguf ${{ github.run_id }} ${{ matrix.panel == 'transfer' && '--transfer' || '' }}
       - uses: actions/upload-artifact@v4
         with:
-          name: paired-pilot-${{ github.run_id }}
+          name: paired-${{ matrix.arm }}-${{ matrix.panel }}-${{ github.run_id }}
           path: blind-results.json
