@@ -1,0 +1,164 @@
+{
+  "P17": {
+    "direct": {
+      "route_ranks": [
+        null,
+        4,
+        null
+      ],
+      "rank": 11,
+      "budgets": {
+        "4": false,
+        "8": false,
+        "12": true
+      }
+    },
+    "period": {
+      "route_ranks": [
+        null,
+        2,
+        null
+      ],
+      "rank": 5,
+      "budgets": {
+        "4": false,
+        "8": true,
+        "12": true
+      }
+    },
+    "rotate1": {
+      "route_ranks": [
+        null,
+        3,
+        null
+      ],
+      "rank": 8,
+      "budgets": {
+        "4": false,
+        "8": true,
+        "12": true
+      }
+    },
+    "rotate2": {
+      "route_ranks": [
+        null,
+        3,
+        null
+      ],
+      "rank": 8,
+      "budgets": {
+        "4": false,
+        "8": true,
+        "12": true
+      }
+    }
+  },
+  "P42": {
+    "direct": {
+      "route_ranks": [
+        null,
+        null,
+        null
+      ],
+      "rank": null,
+      "budgets": {
+        "4": false,
+        "8": false,
+        "12": false
+      }
+    },
+    "period": {
+      "route_ranks": [
+        null,
+        null,
+        null
+      ],
+      "rank": null,
+      "budgets": {
+        "4": false,
+        "8": false,
+        "12": false
+      }
+    },
+    "rotate1": {
+      "route_ranks": [
+        null,
+        null,
+        null
+      ],
+      "rank": null,
+      "budgets": {
+        "4": false,
+        "8": false,
+        "12": false
+      }
+    },
+    "rotate2": {
+      "route_ranks": [
+        null,
+        null,
+        null
+      ],
+      "rank": null,
+      "budgets": {
+        "4": false,
+        "8": false,
+        "12": false
+      }
+    }
+  },
+  "P83": {
+    "direct": {
+      "route_ranks": [
+        null,
+        null,
+        null
+      ],
+      "rank": null,
+      "budgets": {
+        "4": false,
+        "8": false,
+        "12": false
+      }
+    },
+    "period": {
+      "route_ranks": [
+        null,
+        null,
+        null
+      ],
+      "rank": null,
+      "budgets": {
+        "4": false,
+        "8": false,
+        "12": false
+      }
+    },
+    "rotate1": {
+      "route_ranks": [
+        null,
+        null,
+        null
+      ],
+      "rank": null,
+      "budgets": {
+        "4": false,
+        "8": false,
+        "12": false
+      }
+    },
+    "rotate2": {
+      "route_ranks": [
+        null,
+        null,
+        null
+      ],
+      "rank": null,
+      "budgets": {
+        "4": false,
+        "8": false,
+        "12": false
+      }
+    }
+  }
+}
