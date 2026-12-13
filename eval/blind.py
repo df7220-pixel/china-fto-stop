@@ -4,7 +4,7 @@ from pathlib import Path
 from collections import Counter
 
 ROOT=Path(__file__).resolve().parents[1]
-ARMS=['plain','skill','candidate']
+ARMS=['plain','skill','candidate','compact']
 LETTERS='ABCD'
 
 
@@ -65,7 +65,7 @@ def prompts():
     skill=(ROOT/'SKILL.md').read_text()
     extra=(ROOT/'eval/candidate.md').read_text()
     common='你是专业助手。依据给定事实选择最佳答案。只回答一个大写字母。'
-    return [common,common+'\n'+skill,common+'\n'+skill+'\n'+extra]
+    return [common,common+'\n'+skill,common+'\n'+skill+'\n'+extra,common+'\n'+extra]
 
 
 def choose(values):
@@ -84,7 +84,7 @@ def run(model,seed,transfer=False):
         return llm.tokenize(s.encode(),add_bos=False,special=True)
     labels=[tokens(c) for c in LETTERS]
     assert all(len(t)==1 for t in labels)
-    order=list(range(3))
+    order=list(range(len(ARMS)))
     random.Random(seed+1).shuffle(order)
     results={}
     report=dict(transfer=transfer,seed=seed,questions=digest(cases),order=order,arms=results)

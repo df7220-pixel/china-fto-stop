@@ -163,7 +163,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        arm: [plain, skill, candidate]
+        arm: [plain, skill, candidate, compact]
         panel: [development, transfer]
     env:
       ARM: ${{ matrix.arm }}
@@ -181,10 +181,23 @@ jobs:
       - name: Local model
         run: |
           python eval/model.py
-          python -m pip install --only-binary=:all: llama-cpp-python --extra-index-url https://abetlen.github.io/llama-cpp-python/whl/cpu
+          python -m pip install --only-binary=:all: llama-cpp-python==0.3.38 --extra-index-url https://abetlen.github.io/llama-cpp-python/whl/cpu
       - name: Compare three prompts
         run: python eval/blind.py model.gguf ${{ github.run_id }} ${{ matrix.panel == 'transfer' && '--transfer' || '' }}
       - uses: actions/upload-artifact@v4
         with:
           name: paired-${{ matrix.arm }}-${{ matrix.panel }}-${{ github.run_id }}
           path: blind-results.json
+
+  verify-pairs:
+    needs: paired-pilot
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: paired-*-${{ github.run_id }}
+          path: audit-input
+      - run: python eval/audit.py audit-input/*/blind-results.json
