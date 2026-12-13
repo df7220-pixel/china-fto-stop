@@ -339,4 +339,4 @@ jobs:
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
-      - run: python eval/source_probe.py
+      - run: python eval/fields_probe.py
