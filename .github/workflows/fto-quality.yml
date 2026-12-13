@@ -22,6 +22,7 @@ jobs:
           python eval/replay.py
       - name: Shortcut probes
         run: |
+          python eval/quartets.py controls ${{ github.run_id }}
           python eval/first_controls.py 49072900414
           python eval/controls.py 49072900414
       - name: Stop gate and retrieval tests
@@ -230,7 +231,7 @@ jobs:
           python eval/model.py
           python -m pip install --only-binary=:all: llama-cpp-python==0.3.38 --extra-index-url https://abetlen.github.io/llama-cpp-python/whl/cpu
       - name: Independent decisions
-        run: python eval/decision.py ${{ matrix.arm }} ${{ github.run_id }}
+        run: python eval/quartets.py ${{ matrix.arm }} ${{ github.run_id }}
       - uses: actions/upload-artifact@v4
         with:
           name: decisions-${{ matrix.arm }}-${{ github.run_id }}
@@ -247,4 +248,4 @@ jobs:
         with:
           pattern: decisions-*-${{ github.run_id }}
           path: grading
-      - run: python eval/decision.py audit ${{ github.run_id }} grading/*/decisions.json
+      - run: python eval/quartets.py audit ${{ github.run_id }} grading/*/decisions.json

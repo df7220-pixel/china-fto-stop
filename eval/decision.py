@@ -96,7 +96,7 @@ def grade(forms,rows):
     return metrics
 
 
-def infer(arm,seed):
+def infer(arm,seed,build=make):
     from llama_cpp import Llama
     model=Llama(model_path='model.gguf',n_ctx=8192,n_threads=4,n_threads_batch=4,n_batch=512,verbose=False)
     def encode(text):
@@ -105,7 +105,7 @@ def infer(arm,seed):
     assert all(len(i)==1 for i in labels)
     prefix=encode('<|im_start|>system\n'+prompt(arm)+'<|im_end|>\n')
     rows=[]
-    forms=make(seed)
+    forms=build(seed)
     start=time.perf_counter()
     model.eval(prefix)
     for _,_,_,_,q,_ in forms:
@@ -119,8 +119,8 @@ def infer(arm,seed):
     print('LOCK',digest(result))
 
 
-def audit(files,seed):
-    forms=make(seed)
+def audit(files,seed,build=make,metrics=None):
+    forms=build(seed)
     batches=[json.loads(Path(p).read_text()) for p in files]
     if sorted(b['arm'] for b in batches)!=sorted(ARMS):
         raise ValueError('missing arm')
@@ -128,7 +128,9 @@ def audit(files,seed):
         assert b['seed']==seed and b['prompt']==digest(prompt(b['arm']))
         rows=b['rows']
         assert [r['tokens'] for r in rows]==[r['tokens'] for r in batches[0]['rows']]
-        out=grade(forms,rows)
+        if [r['hash'] for r in rows]!=[digest(c[4]) for c in forms]:
+            raise ValueError('wrong question sequence')
+        out=grade(forms,rows) if metrics is None else metrics(forms,[LETTERS[choose(r['logits'])] for r in rows])
         out.update(arm=b['arm'],seconds=b['seconds'],prefix=b['prefix'],processed=b['prefix']+sum(r['tokens'] for r in rows),
                    choices=''.join(LETTERS[choose(r['logits'])] for r in rows))
         print('SCORES',json.dumps(out))
