@@ -56,6 +56,8 @@ jobs:
         run: python scripts/test_split.py
       - name: Feature relations and component identity
         run: python scripts/test_feature_graph.py
+      - name: Integrated parts and shared roles
+        run: python scripts/test_role_review.py
       - name: Report
         if: always()
         run: |
