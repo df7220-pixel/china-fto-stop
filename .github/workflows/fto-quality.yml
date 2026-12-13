@@ -78,6 +78,17 @@ jobs:
         run: |
           python scripts/test_studio_p0.py
           python scripts/test_studio_review.py
+      - name: Studio linked review
+        if: always() && !cancelled()
+        run: python scripts/test_joint.py
+      - uses: actions/upload-artifact@v4
+        if: always() && !cancelled()
+        with:
+          name: studio-review-${{ github.run_id }}
+          path: |
+            quality-output/studio-*.png
+            assets/FTO-Studio.html
+          retention-days: 14
 
   semantic:
     if: contains(github.event.head_commit.message, '[claim-live]')
