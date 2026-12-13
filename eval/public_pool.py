@@ -21,7 +21,7 @@ def download(item):
     path=item['rfilename']
     raw=get(HF+'/datasets/'+REPO+'/resolve/'+REV+'/'+path)
     assert hashlib.sha256(raw).hexdigest()==item['lfs']['sha256']
-    table=pq.read_table(pa.BufferReader(raw),columns=['publication_number','country_code','kind_code','title_localized','publication_date','ipc','claims_localized'])
+    table=pq.read_table(pa.BufferReader(raw),columns=['publication_number','country_code','kind_code','title_localized','abstract_localized','publication_date','ipc','claims_localized'])
     rows=[]
     for r in table.to_pylist():
         if r['country_code']!='CN': continue
@@ -32,7 +32,8 @@ def download(item):
         day=str(r['publication_date'])
         try: day=datetime.datetime.strptime(day,'%Y%m%d').date().isoformat()
         except ValueError: continue
-        rows.append([pid,day,title,ipc,bool(r['claims_localized'])])
+        abstract=next((x['text'] for x in (r['abstract_localized'] or []) if x['language']=='zh' and x['text']),'')
+        rows.append([pid,day,title,ipc,bool(r['claims_localized']),abstract])
     print('PART',path,table.num_rows,len(rows),flush=True)
     return rows
 
@@ -46,13 +47,19 @@ def main():
     print('STATS',len(records),sum(bool(r[2]) for r in records),sum(r[4] for r in records),
           collections.Counter(r[1][:4] for r in records).most_common(10))
     selected={}
-    for pid,day,title,ipc,claims in records:
+    abstracts={}
+    for pid,day,title,ipc,claims,abstract in records:
         if title and ipc:
+            abstracts[pid]=abstract
             selected[pid]=dict(publication_id=pid,publication_date=day,title=title,ipc=ipc)
     pool=[selected[k] for k in sorted(selected)]
     for day in ['2015-12-31','2020-12-31','9999-12-31']:
         subset=[r for r in pool if r['publication_date']<=day]
         print('STATS',day,len(subset),{p:sum(any(i.startswith(p) for i in r['ipc']) for r in subset) for p in PREFIX})
     Path('pool.json').write_text(json.dumps(pool,ensure_ascii=False))
-    print('LOCK',hashlib.sha256(Path('pool.json').read_bytes()).hexdigest())
+    lock=hashlib.sha256(Path('pool.json').read_bytes()).hexdigest()
+    print('LOCK',lock)
+    if lock!='77b8d826cbb20ecbd4e23c5306a1f28b19d0659289a6be34ac582f8c2eb79782':
+        raise ValueError('unexpected pool')
+    Path('abstracts.json').write_text(json.dumps(abstracts,ensure_ascii=False))
 if __name__=='__main__':main()
