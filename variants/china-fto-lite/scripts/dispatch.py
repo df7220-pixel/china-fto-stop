@@ -8,6 +8,7 @@ def schedule(card,product,raw):
         raise ValueError('anonymize product facts first')
     routes=[]
     def add(q):
+        q=q.strip()
         key=''.join(q.split())
         if key and key not in {''.join(s.split()) for s in routes}:
             routes.append(q)
