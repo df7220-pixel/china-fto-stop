@@ -24,6 +24,7 @@ description: "Run an interactive, evidence-gated freedom-to-operate (FTO) analys
 
 仅对已给完整材料的局部判断，可直接按上述步骤工作。需要扩展时按下列阶段读取，跨阶段沿用已核记录。路径相对项目根目录。
 
+- 用户要求整段技术方案检索时，读[语义检索与对照](references/semantic06.md)。可直接使用已获准披露的技术原文，不先提词。
 - 立项、拆解、检索与供应商选择，读 [检索实施](references/run-search.md)、[输入](references/intake.md)、[能力](references/model-capabilities.md)。按来源选 [免费检索](references/free-data-stack.md)、[智慧芽](references/patsnap-adapter.md)、[数据接口](references/data-interfaces.md) 或 [检索方法](references/research-methods.md)。
 - 正式比对、法律判断、停止或交付，读 [评估与交付](references/run-decision.md) 和 [停止协议](references/stop-protocol.md)。按问题查 [中国法](references/china-law.md)、[案例](references/case-triggers.md)、[模板](references/output.md)。实际停止前运行可用的 scripts/check_search_gate.py 或手工核对同一条件。
 - 需要示例时读 [场景](references/scenario-examples.md)。仅在审阅、修订或交接时读 [审阅规范](references/run-handoff.md) 和 [操作指南](references/studio-guide.md)。
